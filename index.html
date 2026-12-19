@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Óptica Amaru · Presentación final · Proyecto Integrado INACAP</title>
+<link rel="icon" href="assets/img/logo.png">
+<link rel="stylesheet" href="assets/css/presentacion.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-persona" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4 4-6 8-6s7.2 2 8 6"/></g></symbol>
+    <symbol id="i-credencial" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="8.5" cy="11" r="2"/><path d="M5.8 16c.5-1.4 1.6-2.1 2.7-2.1s2.2.7 2.7 2.1M14 10h4M14 13.5h3"/></g></symbol>
+    <symbol id="i-edificio" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5l8-2v18M12 8l8 2.5V21M2.5 21h19M7 8h2M7 12h2M7 16h2M15 13h2M15 17h2"/></g></symbol>
+    <symbol id="i-panel" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M7 8h4M7 11.5h7M15.5 8h1.5"/></g></symbol>
+    <symbol id="i-receta" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 15.5h6M9 8.5h2"/></g></symbol>
+    <symbol id="i-pago" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="2.5"/><path d="M2.5 10h19M6 15h4"/></g></symbol>
+    <symbol id="i-calendario" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M8 3v4M16 3v4M3 10h18M8 14h2M14 14h2M8 17.5h2"/></g></symbol>
+    <symbol id="i-qr" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="6" height="6" rx="1"/><rect x="14.5" y="3.5" width="6" height="6" rx="1"/><rect x="3.5" y="14.5" width="6" height="6" rx="1"/><path d="M14 14h3v3M20.5 14v.01M14 20.5h.01M17.5 20.5h3v-3"/></g></symbol>
+    <symbol id="i-firma" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M5 16c2-5 4-9 5.5-8.5S9 15 11 15s2.4-4 3.6-3.6S15 15 17 14.5"/></g></symbol>
+    <symbol id="i-escudo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 3v5.5c0 4.5-3.2 8.2-7.5 9.5-4.3-1.3-7.5-5-7.5-9.5V6z"/><path d="M8.8 12.2l2.2 2.2 4.4-4.6"/></g></symbol>
+    <symbol id="i-enlace" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4.5 4.5 0 006.4 0l3-3A4.5 4.5 0 0013 4.6l-1 1"/><path d="M14 10a4.5 4.5 0 00-6.4 0l-3 3A4.5 4.5 0 0011 19.4l1-1"/></g></symbol>
+    <symbol id="i-correo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></g></symbol>
+    <symbol id="i-usuarios" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 20c.6-3.5 3.2-5.5 6.5-5.5s5.9 2 6.5 5.5M16 5.2a3.4 3.4 0 010 6.6M18.5 14.8c1.7.8 2.7 2.5 3 5.2"/></g></symbol>
+    <symbol id="i-lentes" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6.5" cy="14" r="3.8"/><circle cx="17.5" cy="14" r="3.8"/><path d="M10.3 14c1-.9 2.4-.9 3.4 0M2.7 13.5L4.5 7h2M21.3 13.5L19.5 7h-2"/></g></symbol>
+    <symbol id="i-planilla" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M9 4v16"/></g></symbol>
+    <symbol id="i-reloj" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></g></symbol>
+    <symbol id="i-candado" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.2"/><path d="M8 10.5V8a4 4 0 018 0v2.5M12 14.5v2.5"/></g></symbol>
+    <symbol id="i-catalogo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></g></symbol>
+    <symbol id="i-imagen" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="2.2"/><circle cx="9" cy="10" r="1.8"/><path d="M4 18l5.5-5 4 3.5 2.5-2 4 3.5"/></g></symbol>
+    <symbol id="i-caja" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5L12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5L12 12l8.5-4.5M12 12v9"/></g></symbol>
+    <symbol id="i-flecha" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></g></symbol>
+    <symbol id="i-alerta" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.5v.01"/></g></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.8"/><path d="M8 12.3l2.8 2.8L16.2 9.6"/></g></symbol>
+    <symbol id="i-servidor" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4" width="17" height="7" rx="1.8"/><rect x="3.5" y="13" width="17" height="7" rx="1.8"/><path d="M7 7.5h.01M7 16.5h.01M11 7.5h6M11 16.5h6"/></g></symbol>
+    <symbol id="i-cursor" viewBox="0 0 24 24"><path d="M4 2.5l6.8 18.3 2.6-7.7 7.6-2.7z" fill="#e8712a" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<div id="escenario" role="application" aria-roledescription="presentación" aria-label="Óptica Amaru, presentación final">
+
+<!-- ======================================================= 1 · PORTADA -->
+<section class="escena oscura" id="esc-portada" aria-label="Portada">
+  <div class="contenido">
+    <div class="placa-logo"><img src="assets/img/logo.png" alt="Óptica Amaru"></div>
+    <h1>Óptica Amaru</h1>
+    <p class="lema">Una plataforma, múltiples experiencias, una gestión conectada.</p>
+    <p class="pie"><b>Proyecto Integrado INACAP</b>, sección D-FB50<br>Calama, diciembre de 2026</p>
+  </div>
+  <svg id="iris" viewBox="0 0 920 920" aria-hidden="true">
+    <defs>
+      <radialGradient id="g-pupila" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#1d3a66"/><stop offset="1" stop-color="#0a1426"/></radialGradient>
+    </defs>
+    <g fill="none" stroke="rgba(255,255,255,.10)" stroke-width="2">
+      <circle cx="600" cy="460" r="300"/><circle cx="600" cy="460" r="236"/><circle cx="600" cy="460" r="172"/>
+    </g>
+    <g stroke="rgba(255,255,255,.16)" stroke-width="2">
+      <path d="M600 148v18M600 754v18M288 460h18M894 460h18M379 239l13 13M808 668l13 13M379 681l13-13M808 252l13-13"/>
+    </g>
+    <path class="linea l1" style="--l:760" stroke="#0b6ba8" d="M30 250 C 260 250, 330 400, 532 440"/>
+    <path class="linea l2" style="--l:700" stroke="#e8712a" d="M30 460 C 230 460, 380 460, 528 460"/>
+    <path class="linea l3" style="--l:760" stroke="#0f9d6a" d="M30 670 C 260 670, 330 520, 532 480"/>
+    <text class="et" x="30" y="226" fill="#7fb6e0">Persona</text>
+    <text class="et" x="30" y="436" fill="#ffb582">Empresa</text>
+    <text class="et" x="30" y="716" fill="#6fd3ad">Convenio</text>
+    <g class="pupila">
+      <path d="M396 470 C 470 360, 720 330, 820 430" fill="none" stroke="#e8712a" stroke-width="9" stroke-linecap="round"/>
+      <circle cx="600" cy="460" r="74" fill="url(#g-pupila)" stroke="#e8712a" stroke-width="5"/>
+      <circle cx="626" cy="434" r="15" fill="#fff" opacity=".9"/>
+    </g>
+  </svg>
+</section>
+
+<!-- ======================================================= 2 · PROBLEMA -->
+<section class="escena" id="esc-problema" aria-label="El problema">
+  <div class="cab">
+    <h2 class="titulo">Cada caso avanzaba por un camino distinto</h2>
+    <p class="bajada" style="max-width:34ch">Papel, fotos, transferencias y planillas. El seguimiento dependía de quién había atendido.</p>
+  </div>
+  <div class="fragmentos">
+    <article class="frag" style="left:980px;top:120px;--r:-3deg"><svg><use href="#i-firma"/></svg><h3>Autorizaciones de convenio a mano</h3><p>RUT, monto, cuotas y firma en un formulario distinto por institución.</p></article>
+    <article class="frag" style="left:1400px;top:170px;--r:2.5deg"><svg><use href="#i-receta"/></svg><h3>Recetas en fotos y carpetas</h3><p>Un dato de salud que circula sin un registro común.</p></article>
+    <article class="frag" style="left:930px;top:450px;--r:1.8deg"><svg><use href="#i-pago"/></svg><h3>Transferencias por confirmar</h3><p>Comprobantes que llegan por distintos medios y se revisan uno a uno.</p></article>
+    <article class="frag" style="left:1360px;top:500px;--r:-2deg"><svg><use href="#i-planilla"/></svg><h3>Pedidos de empresas en planillas</h3><p>Varios trabajadores, varias recetas y un solo correo para coordinar.</p></article>
+    <article class="frag" style="left:1010px;top:760px;--r:-1.2deg"><svg><use href="#i-calendario"/></svg><h3>Horas anotadas en agenda</h3><p>Disponibilidad que solo conoce quien tiene la agenda a mano.</p></article>
+    <article class="frag" style="left:1430px;top:800px;--r:2.2deg"><svg><use href="#i-escudo"/></svg><h3>Retiros y garantías sin constancia</h3><p>Quién retiró, cuándo y hasta cuándo cubre la garantía.</p></article>
+  </div>
+  <p class="consecuencia">Resultado: más papel, más tiempo para responder <b>«¿en qué va mi pedido?»</b> y datos personales difíciles de proteger.</p>
+</section>
+
+<!-- ======================================================= 3 · PROPUESTA -->
+<section class="escena" id="esc-propuesta" aria-label="Nuestra propuesta">
+  <div class="cab">
+    <h2 class="titulo">Una plataforma web para toda la atención</h2>
+    <p class="bajada">Cuatro tipos de usuario, un mismo lugar donde quedan sus solicitudes, pagos, entregas y garantías.</p>
+  </div>
+  <div class="entrega">
+    <div><b>Sitio público</b>Clientes, beneficiarios y empresas piden, pagan y siguen su caso con RUT y código, sin crear cuentas.</div>
+    <div><b>Panel de gestión</b>El personal administra todo con su usuario y permisos según su rol.</div>
+  </div>
+  <div id="hub">
+    <svg class="cables" viewBox="0 0 1104 800">
+      <path style="--l:300" stroke="#0b6ba8" d="M312 118 C 372 118, 392 210, 432 272"/>
+      <path style="--l:300" stroke="#0f9d6a" d="M792 118 C 732 118, 712 210, 672 272"/>
+      <path style="--l:300" stroke="#e8712a" d="M312 668 C 372 668, 392 590, 432 528"/>
+      <path style="--l:300" stroke="#0f1b33" d="M792 668 C 732 668, 712 590, 672 528"/>
+    </svg>
+    <div class="centro"><img src="assets/img/logo.png" alt=""><strong>Plataforma Óptica Amaru</strong><span>optica-amaru.onrender.com</span></div>
+    <div class="perfil" style="left:0;top:70px;--pc:var(--azul)"><div class="ico"><svg><use href="#i-persona"/></svg></div><div><h3>Clientes particulares</h3><p>Eligen su lente, adjuntan la receta, pagan y siguen su solicitud.</p></div></div>
+    <div class="perfil" style="left:804px;top:70px;--pc:var(--verde)"><div class="ico"><svg><use href="#i-credencial"/></svg></div><div><h3>Beneficiarios de convenios</h3><p>Piden con descuento por planilla y retiran con un código QR.</p></div></div>
+    <div class="perfil" style="left:0;top:620px;--pc:var(--naranja)"><div class="ico"><svg><use href="#i-edificio"/></svg></div><div><h3>Empresas</h3><p>Hacen un solo pedido con lentes para varios trabajadores.</p></div></div>
+    <div class="perfil" style="left:804px;top:620px;--pc:var(--tinta)"><div class="ico"><svg><use href="#i-panel"/></svg></div><div><h3>Personal de la óptica</h3><p>Revisa pagos, cambia estados, agenda, entrega y atiende garantías.</p></div></div>
+  </div>
+</section>
+
+<!-- ======================================================= 4 · INICIO Y CATÁLOGO -->
+<section class="escena" id="esc-catalogo" data-tipo="particular" aria-label="Inicio y catálogo">
+  <div class="demo">
+    <div class="narrativa">
+      <span class="marca-tipo">Cliente particular</span>
+      <h2 class="titulo">Elegir un lente desde el catálogo</h2>
+      <p class="bajada">La portada lleva directo a lo que la persona necesita: ver lentes, pedir una hora o revisar su solicitud.</p>
+      <ol class="pasos" data-lista="cat">
+        <li>Portada con accesos directos</li>
+        <li>Catálogo por tipo de lente</li>
+        <li>Precio y garantía de cada modelo</li>
+        <li>Solicitar el modelo elegido</li>
+      </ol>
+      <p class="nota-clave" data-nota>El catálogo lo carga la propia óptica desde su panel: <b>agrega, edita o retira lentes</b> sin tocar código.</p>
+    </div>
+    <div class="escenario-pantallas">
+      <figure class="marco" data-marco="cat" data-pantallas="inicio,catalogo" style="--w:1192px;--h:848px;right:0;top:0"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================= 5 · SOLICITUD PARTICULAR -->
+<section class="escena" id="esc-solicitud" data-tipo="particular" aria-label="Solicitud particular">
+  <div class="demo">
+    <div class="narrativa">
+      <span class="marca-tipo">Cliente particular</span>
+      <h2 class="titulo">La solicitud, campo por campo</h2>
+      <ol class="pasos compactos" data-lista="sol">
+        <li>Datos personales</li>
+        <li>Validación del RUT</li>
+        <li>Lente del catálogo o marco a pedido</li>
+        <li>Tipo de lente</li>
+        <li>Receta, o «No tengo receta vigente»</li>
+        <li>Filtro de luz azul</li>
+        <li>Tratamientos opcionales</li>
+        <li>Indicaciones adicionales</li>
+        <li>Consentimiento de datos personales</li>
+        <li>Envío y folio de seguimiento</li>
+      </ol>
+      <p class="nota-clave" data-nota>Sin receta vigente, la persona marca la opción y la solicitud se envía igual. Puede reservar su examen en <b>«Pedir una hora»</b>.</p>
+    </div>
+    <div class="escenario-pantallas">
+      <figure class="marco" data-marco="sol" data-pantallas="solicitar,creada" style="--w:1192px;--h:848px;right:0;top:0"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================= 6 · PAGO Y SEGUIMIENTO -->
+<section class="escena" id="esc-seguimiento" data-tipo="particular" aria-label="Pago, código y seguimiento">
+  <div class="demo">
+    <div class="narrativa">
+      <span class="marca-tipo">Cliente particular</span>
+      <h2 class="titulo">Pago, folio y seguimiento</h2>
+      <p class="bajada" style="font-size:22px">Con su RUT y el folio, la persona paga por transferencia y ve en qué etapa va.</p>
+      <div class="tarjeta-info on" style="margin-top:26px;padding:18px 20px">
+        <h4 style="font-size:20px">Estado del pago</h4>
+        <div class="estados-pago" id="chips-pago">
+          <span data-e="pendiente">Pendiente de pago</span><i>›</i><span data-e="enviado">Comprobante enviado</span><i>›</i><span class="ok" data-e="confirmado">Pago confirmado</span><span class="no" data-e="rechazado">Rechazado con motivo</span>
+        </div>
+      </div>
+      <ul class="estados" id="estados-sol" style="margin-top:22px">
+        <li>Recibida</li><li>En revisión</li><li>En taller</li><li>Control de calidad</li><li>Lista para retiro <small>se avisa por correo</small></li><li>Entregada</li>
+      </ul>
+      <p class="nota-clave" data-nota style="margin-top:18px">Sin pago confirmado, el personal <b>no puede pasar la solicitud a taller</b>.</p>
+    </div>
+    <div class="escenario-pantallas">
+      <figure class="marco" data-marco="seg" data-pantallas="creada,pago,pago_enviado,estado,estado_resultado" style="--w:1192px;--h:848px;right:0;top:0"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================= 7 · RESERVA DE HORAS -->
+<section class="escena" id="esc-horas" data-tipo="particular" aria-label="Reserva de horas">
+  <div class="demo">
+    <div class="narrativa" style="flex-basis:410px">
+      <span class="marca-tipo">Cliente particular</span>
+      <h2 class="titulo" style="font-size:52px">Reserva de horas y agenda</h2>
+      <p class="bajada" style="font-size:22px">La persona elige un bloque libre. La óptica ve esa reserva en su calendario.</p>
+      <ol class="pasos compactos" data-lista="hora">
+        <li>Fecha y horas disponibles</li>
+        <li>Datos y consentimiento</li>
+        <li>Código para cancelar</li>
+        <li>Calendario del personal</li>
+        <li>Horario semanal editable</li>
+      </ol>
+      <p class="nota-clave" data-nota style="font-size:18px">Las horas libres se calculan con el horario del personal y las citas ya tomadas. <b>Una hora no se puede reservar dos veces.</b></p>
+    </div>
+    <div class="escenario-pantallas">
+      <figure class="marco telefono" data-marco="tel" data-ancho="390" data-pantallas="pedir_hora,cita_creada,cancelar_hora_encontrada" style="--w:424px;--h:848px;left:0;top:0"></figure>
+      <figure class="marco" data-marco="cal" data-pantallas="calendario,panel_horario" style="--w:800px;--h:640px;right:0;top:104px"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================= 8 · CONVENIOS -->
+<section class="escena" id="esc-convenios" data-tipo="convenio" aria-label="Beneficiarios de convenios">
+  <div class="demo invertida">
+    <div class="narrativa ancha" style="position:relative">
+      <span class="marca-tipo">Convenios</span>
+      <h2 class="titulo" style="font-size:50px">Beneficiarios de convenio</h2>
+      <p class="bajada" style="font-size:21px;max-width:34ch;margin-top:14px">El mismo catálogo, otra forma de pago: descuento por planilla autorizado por la institución.</p>
+      <div style="position:relative;flex:1;margin-top:22px">
+        <div class="carriles" id="carriles">
+          <div class="carril"><h5><svg><use href="#i-persona"/></svg>Beneficiario</h5><ol>
+            <li data-n="1"><b>1</b>Consulta los convenios vigentes</li>
+            <li data-n="2"><b>2</b>Elige su convenio</li>
+            <li data-n="3"><b>3</b>Ve solo el catálogo permitido</li>
+            <li data-n="4"><b>4</b>Elige su lente</li>
+            <li data-n="5"><b>5</b>Ingresa sus datos</li>
+            <li data-n="6"><b>6</b>Elige cuotas y firma en pantalla</li>
+            <li data-n="7"><b>7</b>Recibe su código CNV</li></ol></div>
+          <div class="carril"><h5><svg><use href="#i-edificio"/></svg>Institución</h5><ol>
+            <li data-n="8"><b>8</b>Confirma la pertenencia y autoriza el descuento</li></ol></div>
+          <div class="carril"><h5><svg><use href="#i-panel"/></svg>Sistema y óptica</h5><ol>
+            <li data-n="9"><b>9</b>Emite la autorización digital con QR</li>
+            <li data-n="10"><b>10</b>Portal del beneficiario con seguimiento</li></ol></div>
+        </div>
+        <div class="modalidades" id="modalidades">
+          <h4>¿Cómo se verifica la pertenencia?</h4>
+          <div class="modalidad principal"><div class="ico"><svg><use href="#i-enlace"/></svg></div><div><h5>Enlace seguro a la institución <span class="etq">usado en la demo</span></h5><p>Un correo con un enlace único que vence en los días configurados. Quien confirma deja su nombre y cargo: eso autoriza el descuento.</p></div></div>
+          <div class="modalidad"><div class="ico"><svg><use href="#i-planilla"/></svg></div><div><h5>Padrón interno</h5><p>Lista de beneficiarios que la óptica administra en su panel. Con pago por planilla no reemplaza la autorización de la institución por enlace.</p></div></div>
+          <div class="modalidad"><div class="ico"><svg><use href="#i-panel"/></svg></div><div><h5>Revisión administrativa</h5><p>Para convenios sin contacto verificador: el personal valida el caso y emite la autorización desde el panel.</p></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="escenario-pantallas">
+      <figure class="marco" data-marco="conv" data-pantallas="convenios,catalogo_convenio,solicitar_convenio,convenio_creada,correo_verificacion,verificacion_externa,portal_detalle_autorizada" style="--w:1132px;--h:848px;left:0;top:0"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================= 9 · QR -->
+<section class="escena" id="esc-qr" data-tipo="convenio" aria-label="Autorización y retiro con QR">
+  <div style="position:absolute;left:96px;top:108px;width:1100px">
+    <span class="marca-tipo">Convenios</span>
+    <h2 class="titulo" style="font-size:54px">Autorización y retiro con QR</h2>
+  </div>
+  <figure class="marco telefono" data-marco="qrtel" data-ancho="390" data-pantallas="portal_detalle_lista" style="--w:424px;--h:720px;left:96px;top:250px"></figure>
+  <div id="qr-grande">
+    <div class="lamina"><div class="revela" id="qr-svg"></div><div class="barrido"></div></div>
+    <div class="codigo" id="qr-codigo">AUT</div>
+    <div class="vig" id="qr-vig">Autorización digital</div>
+    <div class="tarjeta-info" id="qr-explica" style="margin-top:22px;text-align:left;width:420px">
+      <p>El QR guarda <b>un enlace con un código aleatorio de 43 caracteres</b>. No contiene nombre, RUT ni datos de salud.</p>
+      <p>Solo lo abre personal con sesión iniciada y permiso para registrar retiros.</p>
+    </div>
+  </div>
+  <div class="bloqueos" id="qr-bloqueos" style="position:absolute;left:560px;top:250px;width:470px;opacity:0;transition:opacity .6s">
+    <div class="bloqueo" style="grid-column:1/-1;box-shadow:0 0 0 1px var(--linea)"><b style="color:var(--tinta)">Cuándo no se entrega</b>Mensajes reales que muestra el sistema al leer el QR:</div>
+    <div class="bloqueo"><b>Ya utilizada</b>«Esta autorización ya fue utilizada y el pedido fue entregado.»</div>
+    <div class="bloqueo"><b>Aún no está listo</b>«El pedido aún no está listo para retiro (estado actual: …).»</div>
+    <div class="bloqueo"><b>Anulada</b>«La solicitud o autorización fue cancelada/anulada.»</div>
+    <div class="bloqueo"><b>Vencida</b>«La autorización digital se encuentra vencida.»</div>
+  </div>
+  <figure class="marco" data-marco="qrpanel" data-pantallas="panel_qr_lista,panel_qr_entregada,panel_qr_no_lista" style="--w:760px;--h:720px;right:96px;top:250px"></figure>
+</section>
+
+<!-- ======================================================= 10 · EMPRESAS -->
+<section class="escena" id="esc-empresas" data-tipo="empresa" aria-label="Pedidos empresariales">
+  <div class="demo">
+    <div class="narrativa">
+      <span class="marca-tipo">Empresas</span>
+      <h2 class="titulo">Un pedido, varios trabajadores</h2>
+      <p class="bajada" style="font-size:22px">La empresa arma un solo pedido EMP. Cada trabajador conserva su lente, su receta y su garantía.</p>
+      <div class="trabajadores" id="trabajadores">
+        <div class="trab"><div class="av">PA</div><div><strong>Pedro Araya</strong><span>Lente de seguridad Pro</span><em>La empresa adjunta la receta</em></div></div>
+        <div class="trab"><div class="av">LC</div><div><strong>Luisa Campos</strong><span>Lente de seguridad Clear</span><em>Sube su receta por enlace privado</em></div></div>
+        <div class="trab"><div class="av">AS</div><div><strong>Andrés Silva</strong><span>Lente Pro graduado</span><em>Evaluación presencial en la óptica</em></div></div>
+        <div class="trab"><div class="av">MD</div><div><strong>Marta Díaz</strong><span>Lente de seguridad Clear</span><em>Sin receta: lente estándar</em></div></div>
+      </div>
+      <p class="nota-clave" data-nota style="font-size:18px">La empresa no consiente por el trabajador: <b>quien sube su receta por el enlace da su propia autorización</b>.</p>
+    </div>
+    <div class="escenario-pantallas">
+      <figure class="marco" data-marco="emp" data-pantallas="empresas,crear_pedido,detalle_pedido,pagar_pedido" style="--w:1192px;--h:848px;right:0;top:0"></figure>
+      <figure class="marco telefono oculto" data-marco="emptel" data-ancho="390" data-pantallas="receta_trabajador,receta_trabajador_ok" style="--w:404px;--h:760px;left:-40px;top:60px;z-index:8"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================= 11 · GESTIÓN EMPRESARIAL -->
+<section class="escena" id="esc-gestion-emp" data-tipo="empresa" aria-label="Gestión empresarial desde la óptica">
+  <div class="demo invertida">
+    <div class="narrativa">
+      <span class="marca-tipo">Empresas</span>
+      <h2 class="titulo" style="font-size:52px">La óptica gestiona cada pedido</h2>
+      <p class="bajada" style="font-size:21px">Pago, recetas y avance en una sola ficha, con el detalle de cada trabajador.</p>
+      <ul class="estados" id="estados-emp" style="margin-top:22px">
+        <li>Pendiente de pago</li><li>Esperando recetas <small>cambia solo según las recetas</small></li><li>En revisión técnica</li><li>Aprobado / En producción</li><li>En preparación</li><li>Listo para retiro</li><li>Entregado <small>con firma y garantías</small></li>
+      </ul>
+      <p class="nota-clave" data-nota style="font-size:18px;margin-top:16px">Sin pago confirmado el pedido no avanza, y <b>«Entregado» solo se registra con la firma</b> de quien retira.</p>
+    </div>
+    <div class="escenario-pantallas">
+      <figure class="marco" data-marco="gemp" data-pantallas="panel_empresas,panel_empresa_detalle,panel_empresa_entregado" style="--w:1192px;--h:848px;left:0;top:0"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================= 12 · CENTRO DE OPERACIONES -->
+<section class="escena oscura" id="esc-operaciones" data-tipo="gestion" aria-label="Centro de operaciones">
+  <div style="position:absolute;left:96px;top:108px;width:880px">
+    <span class="marca-tipo" style="color:#ffc89f">Administración</span>
+    <h2 class="titulo" style="font-size:56px">El centro de operaciones</h2>
+    <p class="bajada" id="ops-bajada" style="max-width:42ch;font-size:22px;transition:opacity .5s">Todo lo que piden clientes, beneficiarios y empresas llega a un mismo panel, con permisos según el rol.</p>
+  </div>
+  <div id="ops">
+    <svg class="conexiones" id="ops-lineas" viewBox="0 0 1920 1080"></svg>
+    <div class="modulo" style="left:1050px;top:120px"><svg><use href="#i-caja"/></svg><div><b>Pedidos de empresas</b><span>Pagos, recetas y entrega</span></div></div>
+    <div class="modulo" style="left:1320px;top:120px"><svg><use href="#i-escudo"/></svg><div><b>Garantías</b><span>Reclamos y resolución</span></div></div>
+    <div class="modulo" style="left:1590px;top:120px"><svg><use href="#i-usuarios"/></svg><div><b>Usuarios y roles</b><span>Solo gerencia</span></div></div>
+    <div class="modulo" style="left:96px;top:330px" data-k="sol"><svg><use href="#i-receta"/></svg><div><b>Solicitudes</b><span>Búsqueda y cambio de estado</span></div></div>
+    <div class="modulo" style="left:96px;top:470px" data-k="pago"><svg><use href="#i-pago"/></svg><div><b>Comprobantes</b><span>Confirmar o rechazar con motivo</span></div></div>
+    <div class="modulo" style="left:96px;top:610px"><svg><use href="#i-lentes"/></svg><div><b>Catálogo</b><span>Lentes, precios y garantía</span></div></div>
+    <div class="modulo" style="left:96px;top:750px"><svg><use href="#i-imagen"/></svg><div><b>Portada</b><span>Banners del inicio</span></div></div>
+    <div class="modulo" style="left:1574px;top:330px"><svg><use href="#i-calendario"/></svg><div><b>Calendario</b><span>Citas con FullCalendar</span></div></div>
+    <div class="modulo" style="left:1574px;top:470px"><svg><use href="#i-reloj"/></svg><div><b>Horario</b><span>Bloques semanales</span></div></div>
+    <div class="modulo" style="left:1574px;top:610px"><svg><use href="#i-credencial"/></svg><div><b>Convenios</b><span>Contactos y padrón</span></div></div>
+    <div class="modulo" style="left:1574px;top:750px"><svg><use href="#i-qr"/></svg><div><b>Retiros QR</b><span>Verificar y entregar</span></div></div>
+    <figure class="marco" data-marco="ops" data-pantallas="panel,usuarios,panel_ventas" style="--w:1000px;--h:580px"></figure>
+  </div>
+  <div class="roles" id="roles">
+    <div class="rol"><h4>Gerencia <i>superusuaria</i></h4><p>Acceso completo. Es la única que crea usuarios, asigna roles y desactiva cuentas (no se borran).</p></div>
+    <div class="rol"><h4>Administradora</h4><p>Todos los permisos de la aplicación: pagos, estados, catálogo, agenda, convenios, empresas y garantías.</p></div>
+    <div class="rol"><h4>Asistente de ventas</h4><p>Ve y actualiza solicitudes, consulta catálogo y convenios, y registra retiros de convenio. No revisa pagos.</p></div>
+  </div>
+</section>
+
+<!-- ======================================================= 13 · ENTREGA Y GARANTÍAS -->
+<section class="escena" id="esc-garantias" data-tipo="gestion" aria-label="Entrega digital y garantías">
+  <div class="linea-postventa" id="linea-pv">
+    <div class="h">Lista para retiro</div><div class="h">Datos de quien retira</div><div class="h">Firma en pantalla</div><div class="h">Constancia</div>
+    <div class="h">Garantía activa</div><div class="h">Consulta con código y RUT</div><div class="h">Reclamo con evidencia</div><div class="h">Resolución</div>
+  </div>
+  <figure class="marco" data-marco="gar" data-pantallas="detalle_lista,detalle_entregada,correo_garantia,garantia_consulta,reclamo_form,reclamo_ok,panel_garantias" style="--w:1200px;--h:716px;left:96px;top:236px"></figure>
+  <div class="columna" style="left:1340px;top:236px;width:484px">
+    <h2 class="titulo" style="font-size:46px">Entrega digital y garantías</h2>
+    <div style="position:relative;height:420px">
+      <div class="tarjeta-info" data-info="0" style="position:absolute;inset:0 0 auto 0"><h4>Solo se entrega lo listo y pagado</h4><p>La entrega se registra desde «Lista para retiro» y con el pago confirmado.</p><p>Se exige el <b>nombre, un RUT válido y la firma</b> de quien retira.</p></div>
+      <div class="tarjeta-info" data-info="1" style="position:absolute;inset:0 0 auto 0"><h4>Constancia y garantía</h4><p>Queda guardado quién retiró, su RUT, su firma, la fecha y quién atendió.</p><p>En ese momento <b>nace la garantía</b>, con los meses que define el producto.</p></div>
+      <div class="tarjeta-info" data-info="2" style="position:absolute;inset:0 0 auto 0"><h4>Consulta sin cuentas ni claves</h4><p>La persona usa su <b>código de compra</b> (AMR, CNV o EMP) y su RUT.</p><p>Con solo uno de los dos datos no se muestra nada.</p></div>
+      <div class="tarjeta-info" data-info="3" style="position:absolute;inset:0 0 auto 0"><h4>Reclamo y resolución</h4><p>Motivo, descripción y foto de evidencia, solo con la garantía vigente.</p><p>El personal responde: <b>aprobado, no cubierto o resuelto</b>.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================= 14 · TECNOLOGÍA Y SEGURIDAD -->
+<section class="escena" id="esc-tecnologia" aria-label="Tecnología, seguridad y decisiones">
+  <div style="position:absolute;left:96px;top:110px;width:820px">
+    <h2 class="titulo" style="font-size:58px">Tecnología, seguridad y decisiones</h2>
+    <p class="bajada" style="max-width:40ch;font-size:22px">Una aplicación web en Django, desplegada en la nube y con servicios externos solo donde aportan.</p>
+  </div>
+  <div class="pila" style="position:absolute;left:960px;right:96px;top:96px">
+    <span>Python 3.12<small>.python-version 3.12.10</small></span>
+    <span>Django 4.2.30<small>versión final de la rama 4.2</small></span>
+    <span>MySQL<small>local y Aiven en la nube</small></span>
+    <span>Bootstrap 5.3.2<small>diseño adaptable</small></span>
+    <span>HTML, CSS y JavaScript<small>+ FullCalendar 6.1.15</small></span>
+    <span>Cloudinary<small>recetas, firmas, imágenes</small></span>
+    <span>Brevo<small>correos por API HTTPS</small></span>
+    <span>Render<small>Gunicorn + WhiteNoise</small></span>
+    <span style="background:var(--verde-s);box-shadow:0 0 0 1px #a7dfc6">166 pruebas automáticas<small>todas aprueban</small></span>
+  </div>
+  <div class="flujo-tec" id="flujo-tec">
+    <div class="n"><h4>Usuario</h4><p>Cliente, beneficiario, empresa o personal, desde el navegador.</p></div>
+    <div class="fl"><svg><use href="#i-flecha"/></svg></div>
+    <div class="n"><h4>Aplicación web</h4><p>Vistas y plantillas de Django; Bootstrap y JavaScript en pantalla.</p></div>
+    <div class="fl"><svg><use href="#i-flecha"/></svg></div>
+    <div class="n"><h4>Validaciones y reglas</h4><p>RUT, archivos, estados permitidos, permisos y tokens.</p></div>
+    <div class="fl"><svg><use href="#i-flecha"/></svg></div>
+    <div class="n"><h4>Datos y servicios</h4><p>MySQL para los registros; Cloudinary para archivos; Brevo para correos.</p></div>
+    <div class="fl"><svg><use href="#i-flecha"/></svg></div>
+    <div class="n"><h4>Resultado</h4><p>Código de seguimiento, aviso por correo, QR, constancia o garantía.</p></div>
+  </div>
+  <div class="paneles-tec">
+    <div class="panel-tec c3" data-panel="decisiones">
+      <div class="tarjeta-info"><h4>¿Por qué Django?</h4><p>Trae autenticación, permisos por grupo, formularios con validación, protección CSRF y migraciones. El equipo ya trabajaba con Python.</p></div>
+      <div class="tarjeta-info"><h4>¿Por qué MySQL?</h4><p>Base relacional para datos muy relacionados: clientes, solicitudes, pagos, convenios y garantías. Se usa en local con XAMPP y en la nube con Aiven.</p></div>
+      <div class="tarjeta-info"><h4>¿Por qué servicios externos?</h4><p>Render publica el sitio desde el repositorio; Cloudinary guarda los archivos fuera del servidor; Brevo envía correos por HTTPS.</p></div>
+    </div>
+    <div class="panel-tec c3" data-panel="seguridad">
+      <div class="tarjeta-info"><h4>Consentimiento explícito</h4><p>Sin la casilla de autorización, ningún formulario se envía. El trabajador da su propio consentimiento.</p></div>
+      <div class="tarjeta-info"><h4>RUT validado y enmascarado</h4><p>Módulo 11 en el servidor y en pantalla. En las tablas del personal se ve como 12.***.678-5.</p></div>
+      <div class="tarjeta-info"><h4>Roles, permisos y tokens</h4><p>Cada vista del panel exige permiso. Enlaces de verificación con token guardado como hash SHA-256 y fecha de vencimiento.</p></div>
+    </div>
+    <div class="panel-tec c2" data-panel="ley">
+      <div class="tarjeta-info ley-col"><h4>Lo que el sistema ya hace</h4><ul>
+        <li>Consentimiento con acceso al texto de la Ley 19.628.</li>
+        <li>Consultas solo con RUT + código, con el mismo mensaje si algo no coincide.</li>
+        <li>Recetas y comprobantes visibles solo para personal con permiso.</li>
+        <li>Datos mínimos en el QR y en el correo de verificación (el RUT es configurable).</li></ul></div>
+      <div class="tarjeta-info ley-col pend"><h4>Lo que requiere evaluación adicional</h4><ul>
+        <li>Hoy rige la Ley 19.628. La Ley 21.719 fue postergada al 15 de octubre de 2027 (Ley 21.855).</li>
+        <li>Procedimiento para que una persona pida acceso, corrección o eliminación de sus datos.</li>
+        <li>Plazos de conservación de recetas y firmas.</li>
+        <li>Revisión legal formal antes de declarar cumplimiento.</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================= 15 · CIERRE -->
+<section class="escena oscura" id="esc-cierre" aria-label="Cierre">
+  <div class="mensaje">
+    <blockquote>«Óptica Amaru no conecta solamente solicitudes. Conecta todo el proceso de atención, desde que una persona necesita sus lentes hasta la entrega y el seguimiento posterior».</blockquote>
+    <p class="firma" id="cierre-firma">Óptica Amaru — Una gestión conectada, una mejor experiencia.</p>
+  </div>
+  <p class="preguntas" id="cierre-preguntas">Preguntas</p>
+  <div id="sintesis">
+    <svg viewBox="0 0 760 760" style="position:absolute;inset:0;overflow:visible">
+      <circle cx="380" cy="380" r="250" fill="none" stroke="rgba(255,255,255,.10)" stroke-width="2"/>
+      <path style="--l:1600" stroke="#e8712a" d="M380 130 A250 250 0 1 1 379.9 130"/>
+      <circle cx="380" cy="380" r="62" fill="#0a1426" stroke="#e8712a" stroke-width="5"/>
+      <circle cx="402" cy="358" r="12" fill="#fff" opacity=".9"/>
+    </svg>
+    <div class="n5" style="left:275px;top:40px;--pc:var(--azul)"><i></i>Cliente particular</div>
+    <div class="n5" style="left:560px;top:250px;--pc:var(--verde)"><i></i>Convenios</div>
+    <div class="n5" style="left:470px;top:570px;--pc:var(--naranja)"><i></i>Empresas</div>
+    <div class="n5" style="left:80px;top:570px;--pc:#7fb6e0"><i></i>Gestión interna</div>
+    <div class="n5" style="left:-10px;top:250px;--pc:#ffc89f"><i></i>Entrega y garantías</div>
+  </div>
+</section>
+
+<!-- ======================================================= HUD -->
+<nav id="progreso" aria-label="Bloques de la presentación"></nav>
+<div id="riel" aria-hidden="true">
+  <div class="nodo" data-k="necesidad"><span class="pt"></span><span class="nm">Necesidad<small></small></span></div>
+  <div class="nodo" data-k="solicitud"><span class="pt"></span><span class="nm">Solicitud<small></small></span></div>
+  <div class="nodo" data-k="gestion"><span class="pt"></span><span class="nm">Gestión<small></small></span></div>
+  <div class="nodo" data-k="seguimiento"><span class="pt"></span><span class="nm">Seguimiento<small></small></span></div>
+  <div class="nodo" data-k="pago"><span class="pt"></span><span class="nm">Pago<small></small></span></div>
+  <div class="nodo" data-k="entrega"><span class="pt"></span><span class="nm">Entrega<small></small></span></div>
+  <div class="nodo" data-k="garantia"><span class="pt"></span><span class="nm">Garantía<small></small></span></div>
+</div>
+
+<div id="controles">
+  <button type="button" data-accion="anterior" data-tip="Anterior (←)" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <span class="contador" id="contador" aria-live="polite">01 / 15</span>
+  <button type="button" data-accion="siguiente" data-tip="Siguiente (→ o espacio)" aria-label="Siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+  <span class="sep"></span>
+  <button type="button" data-accion="general" data-tip="Vista general (O)" aria-label="Vista general"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg></button>
+  <button type="button" data-accion="explorar" data-tip="Explorar pantallas (E)" aria-label="Modo exploración"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M10.5 7.5v6M7.5 10.5h6"/></svg></button>
+  <button type="button" data-accion="notas" data-tip="Notas del presentador (N)" aria-label="Notas del presentador"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14v12l-4 4H5z"/><path d="M15 20v-4h4M8.5 9h7M8.5 12.5h4"/></svg></button>
+  <button type="button" data-accion="pantalla" data-tip="Pantalla completa (F)" aria-label="Pantalla completa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  <span class="sep"></span>
+  <a class="en-linea" href="https://optica-amaru.onrender.com/" target="_blank" rel="noopener" data-tip="Abre el sistema real en otra pestaña (requiere internet)">Sistema en línea<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></svg></a>
+</div>
+
+<aside id="notas" aria-live="polite">
+  <header><h4 id="notas-titulo"></h4><span class="tiempo" id="notas-tiempo"></span></header>
+  <ul id="notas-lista"></ul>
+  <div class="reloj"><span>Tiempo: <b id="reloj">00:00</b> · <b>P</b> abre esta guía en otra ventana</span><button type="button" id="reloj-reiniciar">Reiniciar reloj</button></div>
+</aside>
+
+<section id="general" aria-label="Vista general de escenas" aria-modal="true">
+  <h2>Vista general</h2>
+  <p class="ayuda">Elige cualquier escena para ir directo. Cada una se entiende por sí sola. <b>Esc</b> para cerrar.</p>
+  <div class="bloques" id="general-bloques"></div>
+</section>
+
+<section id="explorador" aria-label="Modo exploración" aria-modal="true">
+  <div class="cab">
+    <h3>Explorar</h3>
+    <div class="pestanas" id="exp-pestanas"></div>
+    <div class="herr">
+      <button type="button" data-h="interactuar" class="sel" title="Hacer clic y escribir en la pantalla">Usar</button>
+      <button type="button" data-h="mover" title="Arrastrar para mover">Mover</button>
+      <button type="button" data-h="menos" aria-label="Alejar">−</button>
+      <span class="zoom" id="exp-zoom">100%</span>
+      <button type="button" data-h="mas" aria-label="Acercar">+</button>
+      <button type="button" data-h="ajustar">Ajustar</button>
+      <button type="button" data-h="cerrar">Cerrar (Esc)</button>
+    </div>
+  </div>
+  <figure class="marco" id="exp-marco" data-pantallas=""></figure>
+  <div class="puntos" id="exp-puntos"></div>
+</section>
+
+<div id="aviso" role="status"></div>
+<div id="carga"><div><div class="anillo"></div>Preparando las pantallas del sistema…</div></div>
+</div>
+
+<script src="assets/js/pantallas.js"></script>
+<script src="assets/js/presentacion.js"></script>
+</body>
+</html>
