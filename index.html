@@ -43,10 +43,10 @@
 <!-- ======================================================= 1 · PORTADA -->
 <section class="escena oscura" id="esc-portada" aria-label="Portada">
   <div class="contenido">
-    <div class="placa-logo"><img src="assets/img/logo.png" alt="Óptica Amaru"></div>
-    <h1>Óptica Amaru</h1>
-    <p class="lema">Una plataforma, múltiples experiencias, una gestión conectada.</p>
-    <p class="pie"><b>Proyecto Integrado INACAP</b>, sección D-FB50<br>Calama, diciembre de 2026</p>
+    <div class="placa-logo" data-entra style="--d:0"><img src="assets/img/logo.png" alt="Óptica Amaru"></div>
+    <h1><span class="linea-t"><span style="--d:1">Óptica</span></span><span class="linea-t"><span style="--d:2">Amaru</span></span></h1>
+    <p class="lema" data-entra style="--d:4">Una plataforma, múltiples experiencias, una gestión conectada.</p>
+    <p class="pie" data-entra style="--d:6"><b>Proyecto Integrado INACAP</b>, sección D-FB50<br>Calama, diciembre de 2026</p>
   </div>
   <svg id="iris" viewBox="0 0 920 920" aria-hidden="true">
     <defs>
@@ -55,7 +55,7 @@
     <g fill="none" stroke="rgba(255,255,255,.10)" stroke-width="2">
       <circle cx="600" cy="460" r="300"/><circle cx="600" cy="460" r="236"/><circle cx="600" cy="460" r="172"/>
     </g>
-    <g stroke="rgba(255,255,255,.16)" stroke-width="2">
+    <g class="giro" stroke="rgba(255,255,255,.16)" stroke-width="2">
       <path d="M600 148v18M600 754v18M288 460h18M894 460h18M379 239l13 13M808 668l13 13M379 681l13-13M808 252l13-13"/>
     </g>
     <path class="linea l1" style="--l:760" stroke="#0b6ba8" d="M30 250 C 260 250, 330 400, 532 440"/>
@@ -70,21 +70,29 @@
       <circle cx="626" cy="434" r="15" fill="#fff" opacity=".9"/>
     </g>
   </svg>
+  <div id="iris-flujo" aria-hidden="true">
+    <i style="--ruta:path('M30 250 C 260 250, 330 400, 532 440');--col:#5fa8e0;--d:0s"></i>
+    <i style="--ruta:path('M30 250 C 260 250, 330 400, 532 440');--col:#5fa8e0;--d:1.9s"></i>
+    <i style="--ruta:path('M30 460 C 230 460, 380 460, 528 460');--col:#ffa463;--d:.7s"></i>
+    <i style="--ruta:path('M30 460 C 230 460, 380 460, 528 460');--col:#ffa463;--d:2.6s"></i>
+    <i style="--ruta:path('M30 670 C 260 670, 330 520, 532 480');--col:#45c99a;--d:1.3s"></i>
+    <i style="--ruta:path('M30 670 C 260 670, 330 520, 532 480');--col:#45c99a;--d:3.2s"></i>
+  </div>
 </section>
 
 <!-- ======================================================= 2 · PROBLEMA -->
 <section class="escena" id="esc-problema" aria-label="El problema">
   <div class="cab">
-    <h2 class="titulo">Cada caso avanzaba por un camino distinto</h2>
-    <p class="bajada" style="max-width:34ch">Papel, fotos, transferencias y planillas. El seguimiento dependía de quién había atendido.</p>
+    <h2 class="titulo" data-entra style="--d:0">Cada caso avanzaba por un camino distinto</h2>
+    <p class="bajada" data-entra style="--d:2;max-width:34ch">Papel, fotos, transferencias y planillas. El seguimiento dependía de quién había atendido.</p>
   </div>
   <div class="fragmentos">
-    <article class="frag" style="left:980px;top:120px;--r:-3deg"><svg><use href="#i-firma"/></svg><h3>Autorizaciones de convenio a mano</h3><p>RUT, monto, cuotas y firma en un formulario distinto por institución.</p></article>
-    <article class="frag" style="left:1400px;top:170px;--r:2.5deg"><svg><use href="#i-receta"/></svg><h3>Recetas en fotos y carpetas</h3><p>Un dato de salud que circula sin un registro común.</p></article>
-    <article class="frag" style="left:930px;top:450px;--r:1.8deg"><svg><use href="#i-pago"/></svg><h3>Transferencias por confirmar</h3><p>Comprobantes que llegan por distintos medios y se revisan uno a uno.</p></article>
-    <article class="frag" style="left:1360px;top:500px;--r:-2deg"><svg><use href="#i-planilla"/></svg><h3>Pedidos de empresas en planillas</h3><p>Varios trabajadores, varias recetas y un solo correo para coordinar.</p></article>
-    <article class="frag" style="left:1010px;top:760px;--r:-1.2deg"><svg><use href="#i-calendario"/></svg><h3>Horas anotadas en agenda</h3><p>Disponibilidad que solo conoce quien tiene la agenda a mano.</p></article>
-    <article class="frag" style="left:1430px;top:800px;--r:2.2deg"><svg><use href="#i-escudo"/></svg><h3>Retiros y garantías sin constancia</h3><p>Quién retiró, cuándo y hasta cuándo cubre la garantía.</p></article>
+    <article class="frag" style="left:980px;top:120px;--dx:-26px;--dy:-4px;--r:-3deg"><svg><use href="#i-firma"/></svg><h3>Autorizaciones de convenio a mano</h3><p>RUT, monto, cuotas y firma en un formulario distinto por institución.</p></article>
+    <article class="frag" style="left:1400px;top:170px;--dx:28px;--dy:-6px;--r:2.5deg"><svg><use href="#i-receta"/></svg><h3>Recetas en fotos y carpetas</h3><p>Un dato de salud que circula sin un registro común.</p></article>
+    <article class="frag" style="left:930px;top:450px;--dx:-34px;--dy:4px;--r:1.8deg"><svg><use href="#i-pago"/></svg><h3>Transferencias por confirmar</h3><p>Comprobantes que llegan por distintos medios y se revisan uno a uno.</p></article>
+    <article class="frag" style="left:1360px;top:500px;--dx:32px;--dy:8px;--r:-2deg"><svg><use href="#i-planilla"/></svg><h3>Pedidos de empresas en planillas</h3><p>Varios trabajadores, varias recetas y un solo correo para coordinar.</p></article>
+    <article class="frag" style="left:1010px;top:760px;--dx:-24px;--dy:22px;--r:-1.2deg"><svg><use href="#i-calendario"/></svg><h3>Horas anotadas en agenda</h3><p>Disponibilidad que solo conoce quien tiene la agenda a mano.</p></article>
+    <article class="frag" style="left:1430px;top:800px;--dx:26px;--dy:20px;--r:2.2deg"><svg><use href="#i-escudo"/></svg><h3>Retiros y garantías sin constancia</h3><p>Quién retiró, cuándo y hasta cuándo cubre la garantía.</p></article>
   </div>
   <p class="consecuencia">Resultado: más papel, más tiempo para responder <b>«¿en qué va mi pedido?»</b> y datos personales difíciles de proteger.</p>
 </section>
@@ -92,26 +100,72 @@
 <!-- ======================================================= 3 · PROPUESTA -->
 <section class="escena" id="esc-propuesta" aria-label="Nuestra propuesta">
   <div class="cab">
-    <h2 class="titulo">Una plataforma web para toda la atención</h2>
-    <p class="bajada">Cuatro tipos de usuario, un mismo lugar donde quedan sus solicitudes, pagos, entregas y garantías.</p>
+    <h2 class="titulo" data-entra style="--d:0">Una plataforma web para toda la atención</h2>
+    <p class="bajada" data-entra style="--d:2">Cuatro tipos de usuario, un mismo lugar donde quedan sus solicitudes, pagos, entregas y garantías.</p>
   </div>
   <div class="entrega">
-    <div><b>Sitio público</b>Clientes, beneficiarios y empresas piden, pagan y siguen su caso con RUT y código, sin crear cuentas.</div>
-    <div><b>Panel de gestión</b>El personal administra todo con su usuario y permisos según su rol.</div>
+    <div data-acceso="publico"><b>Sitio público</b>Clientes, beneficiarios y empresas piden, pagan y siguen su caso con RUT y código, sin crear cuentas.</div>
+    <div data-acceso="panel"><b>Panel de gestión</b>El personal administra todo con su usuario y permisos según su rol.</div>
   </div>
   <div id="hub">
     <svg class="cables" viewBox="0 0 1104 800">
-      <path style="--l:300" stroke="#0b6ba8" d="M312 118 C 372 118, 392 210, 432 272"/>
-      <path style="--l:300" stroke="#0f9d6a" d="M792 118 C 732 118, 712 210, 672 272"/>
-      <path style="--l:300" stroke="#e8712a" d="M312 668 C 372 668, 392 590, 432 528"/>
-      <path style="--l:300" stroke="#0f1b33" d="M792 668 C 732 668, 712 590, 672 528"/>
+      <path class="pub" pathLength="100" stroke="#0b6ba8" d="M312 118 C 372 118, 392 210, 432 272"/>
+      <path class="pub" pathLength="100" stroke="#0f9d6a" d="M792 118 C 732 118, 712 210, 672 272"/>
+      <path class="pub" pathLength="100" stroke="#e8712a" d="M312 668 C 372 668, 392 590, 432 528"/>
+      <path class="int" pathLength="100" stroke="#0f1b33" d="M792 668 C 732 668, 712 590, 672 528"/>
     </svg>
+    <div class="flujo" aria-hidden="true">
+      <i class="pub" style="--ruta:path('M312 118 C 372 118, 392 210, 432 272');--col:#0b6ba8;--d:0s"></i>
+      <i class="pub" style="--ruta:path('M792 118 C 732 118, 712 210, 672 272');--col:#0f9d6a;--d:.6s"></i>
+      <i class="pub" style="--ruta:path('M312 668 C 372 668, 392 590, 432 528');--col:#e8712a;--d:1.2s"></i>
+      <i class="int" style="--ruta:path('M792 668 C 732 668, 712 590, 672 528');--col:#0f1b33;--d:1.8s"></i>
+    </div>
     <div class="centro"><img src="assets/img/logo.png" alt=""><strong>Plataforma Óptica Amaru</strong><span>optica-amaru.onrender.com</span></div>
-    <div class="perfil" style="left:0;top:70px;--pc:var(--azul)"><div class="ico"><svg><use href="#i-persona"/></svg></div><div><h3>Clientes particulares</h3><p>Eligen su lente, adjuntan la receta, pagan y siguen su solicitud.</p></div></div>
-    <div class="perfil" style="left:804px;top:70px;--pc:var(--verde)"><div class="ico"><svg><use href="#i-credencial"/></svg></div><div><h3>Beneficiarios de convenios</h3><p>Piden con descuento por planilla y retiran con un código QR.</p></div></div>
-    <div class="perfil" style="left:0;top:620px;--pc:var(--naranja)"><div class="ico"><svg><use href="#i-edificio"/></svg></div><div><h3>Empresas</h3><p>Hacen un solo pedido con lentes para varios trabajadores.</p></div></div>
-    <div class="perfil" style="left:804px;top:620px;--pc:var(--tinta)"><div class="ico"><svg><use href="#i-panel"/></svg></div><div><h3>Personal de la óptica</h3><p>Revisa pagos, cambia estados, agenda, entrega y atiende garantías.</p></div></div>
+    <div class="perfil pub" style="left:0;top:70px;--pc:var(--azul);--dx:-30px;--k:0"><div class="ico"><svg><use href="#i-persona"/></svg></div><div><h3>Clientes particulares</h3><p>Eligen su lente, adjuntan la receta, pagan y siguen su solicitud.</p></div></div>
+    <div class="perfil pub" style="left:804px;top:70px;--pc:var(--verde);--dx:30px;--k:1"><div class="ico"><svg><use href="#i-credencial"/></svg></div><div><h3>Beneficiarios de convenios</h3><p>Piden con descuento por planilla y retiran con un código QR.</p></div></div>
+    <div class="perfil pub" style="left:0;top:620px;--pc:var(--naranja);--dx:-30px;--k:2"><div class="ico"><svg><use href="#i-edificio"/></svg></div><div><h3>Empresas</h3><p>Hacen un solo pedido con lentes para varios trabajadores.</p></div></div>
+    <div class="perfil int" style="left:804px;top:620px;--pc:var(--tinta);--dx:30px;--k:3"><div class="ico"><svg><use href="#i-panel"/></svg></div><div><h3>Personal de la óptica</h3><p>Revisa pagos, cambia estados, agenda, entrega y atiende garantías.</p></div></div>
   </div>
+</section>
+
+<!-- ======================================================= 4 · DEMOSTRACIÓN EN VIVO -->
+<section class="escena oscura" id="esc-envivo" aria-label="Transición a la demostración">
+  <svg id="lente-vivo" viewBox="0 0 1100 1100" aria-hidden="true">
+    <g fill="none" stroke-linecap="round">
+      <circle class="aro" pathLength="100" cx="550" cy="550" r="520" stroke="rgba(255,255,255,.08)" stroke-width="2"/>
+      <circle class="aro" pathLength="100" cx="550" cy="550" r="420" stroke="rgba(255,255,255,.11)" stroke-width="2" style="--d:.15s"/>
+      <circle class="aro" pathLength="100" cx="550" cy="550" r="320" stroke="rgba(255,255,255,.14)" stroke-width="2" style="--d:.3s"/>
+      <circle class="aro color" pathLength="100" cx="550" cy="550" r="220" stroke="#e8712a" stroke-width="5" style="--d:.45s"/>
+    </g>
+    <g class="giro" stroke="rgba(255,255,255,.2)" stroke-width="2"><path d="M550 20v22M550 1058v22M20 550h22M1058 550h22M175 175l15 15M910 910l15 15M175 925l15-15M910 190l15-15"/></g>
+    <g class="orbita"><circle cx="550" cy="130" r="9" fill="#5fa8e0"/><circle cx="970" cy="550" r="9" fill="#45c99a"/><circle cx="550" cy="970" r="9" fill="#ffa463"/></g>
+    <circle class="nucleo" cx="550" cy="550" r="64" fill="#0f1b33" stroke="#e8712a" stroke-width="5"/>
+    <circle class="brillo" cx="574" cy="526" r="13" fill="#fff"/>
+  </svg>
+  <div class="vivo-texto">
+    <h2 class="vivo-titulo"><span class="linea-t"><span style="--d:1">Ahora veamos cómo</span></span><span class="linea-t"><span style="--d:2">funciona Óptica Amaru</span></span><span class="linea-t"><span style="--d:3">en la práctica</span></span></h2>
+    <div class="vivo-acceso" data-entra style="--d:6">
+      <button type="button" class="boton-sistema" data-abrir-sistema>Abrir el sistema real<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></svg></button>
+      <span class="url-vivo">optica-amaru.onrender.com<small>Sitio publicado, en otra pestaña · tecla S</small></span>
+    </div>
+  </div>
+  <div class="recorrido" id="recorrido">
+    <h3>Recorrido de la demostración</h3>
+    <ol>
+      <li style="--k:0"><button type="button" data-ir="catalogo"><b>5</b><span>Catálogo</span></button></li>
+      <li style="--k:1"><button type="button" data-ir="solicitud"><b>6</b><span>Solicitud particular</span></button></li>
+      <li style="--k:2"><button type="button" data-ir="seguimiento"><b>7</b><span>Pago y seguimiento</span></button></li>
+      <li style="--k:3"><button type="button" data-ir="horas"><b>8</b><span>Reserva de horas</span></button></li>
+      <li style="--k:4"><button type="button" data-ir="convenios"><b>9</b><span>Convenios</span></button></li>
+      <li style="--k:5"><button type="button" data-ir="qr"><b>10</b><span>Autorización QR</span></button></li>
+      <li style="--k:6"><button type="button" data-ir="empresas"><b>11</b><span>Pedidos empresariales</span></button></li>
+      <li style="--k:7"><button type="button" data-ir="gestion-emp"><b>12</b><span>Gestión empresarial</span></button></li>
+      <li style="--k:8"><button type="button" data-ir="operaciones"><b>13</b><span>Panel administrativo</span></button></li>
+      <li style="--k:9"><button type="button" data-ir="garantias"><b>14</b><span>Entrega y garantías</span></button></li>
+    </ol>
+    <p class="nota-respaldo">Pantallas reales del sistema con datos ficticios. <kbd>→</kbd> recorre todo en orden; un clic abre un módulo directo.</p>
+  </div>
+  <p class="vivo-volver" id="vivo-volver"><kbd>→</kbd> comienza la demostración con el catálogo. El botón naranjo abre además el sitio publicado en otra pestaña; para volver, <kbd>Alt</kbd>&#8202;+&#8202;<kbd>Tab</kbd> en Windows o <kbd>Cmd</kbd>&#8202;+&#8202;<kbd>Tab</kbd> en Mac.</p>
 </section>
 
 <!-- ======================================================= 4 · INICIO Y CATÁLOGO -->
@@ -380,7 +434,7 @@
     <div class="fl"><svg><use href="#i-flecha"/></svg></div>
     <div class="n"><h4>Aplicación web</h4><p>Vistas y plantillas de Django; Bootstrap y JavaScript en pantalla.</p></div>
     <div class="fl"><svg><use href="#i-flecha"/></svg></div>
-    <div class="n"><h4>Validaciones y reglas</h4><p>RUT, archivos, estados permitidos, permisos y tokens.</p></div>
+    <div class="n"><h4>Validaciones y reglas</h4><p>RUT, archivos, estados permitidos, permisos y enlaces seguros.</p></div>
     <div class="fl"><svg><use href="#i-flecha"/></svg></div>
     <div class="n"><h4>Datos y servicios</h4><p>MySQL para los registros; Cloudinary para archivos; Brevo para correos.</p></div>
     <div class="fl"><svg><use href="#i-flecha"/></svg></div>
@@ -388,14 +442,14 @@
   </div>
   <div class="paneles-tec">
     <div class="panel-tec c3" data-panel="decisiones">
-      <div class="tarjeta-info"><h4>¿Por qué Django?</h4><p>Trae autenticación, permisos por grupo, formularios con validación, protección CSRF y migraciones. El equipo ya trabajaba con Python.</p></div>
+      <div class="tarjeta-info"><h4>¿Por qué Django?</h4><p>Trae inicio de sesión, permisos por grupo, formularios con validación y protección de formularios incluidos. El equipo ya trabajaba con Python.</p></div>
       <div class="tarjeta-info"><h4>¿Por qué MySQL?</h4><p>Base relacional para datos muy relacionados: clientes, solicitudes, pagos, convenios y garantías. Se usa en local con XAMPP y en la nube con Aiven.</p></div>
       <div class="tarjeta-info"><h4>¿Por qué servicios externos?</h4><p>Render publica el sitio desde el repositorio; Cloudinary guarda los archivos fuera del servidor; Brevo envía correos por HTTPS.</p></div>
     </div>
     <div class="panel-tec c3" data-panel="seguridad">
       <div class="tarjeta-info"><h4>Consentimiento explícito</h4><p>Sin la casilla de autorización, ningún formulario se envía. El trabajador da su propio consentimiento.</p></div>
-      <div class="tarjeta-info"><h4>RUT validado y enmascarado</h4><p>Módulo 11 en el servidor y en pantalla. En las tablas del personal se ve como 12.***.678-5.</p></div>
-      <div class="tarjeta-info"><h4>Roles, permisos y tokens</h4><p>Cada vista del panel exige permiso. Enlaces de verificación con token guardado como hash SHA-256 y fecha de vencimiento.</p></div>
+      <div class="tarjeta-info"><h4>RUT revisado y protegido</h4><p>El sistema comprueba que el RUT sea válido al escribirlo y al guardarlo. En las tablas del personal aparece parcialmente oculto: 12.***.678-5.</p></div>
+      <div class="tarjeta-info"><h4>Roles y enlaces que vencen</h4><p>Cada integrante del equipo ve solo lo que su rol permite. Los enlaces para confirmar un convenio vencen, sirven una sola vez y no quedan guardados tal cual en el sistema.</p></div>
     </div>
     <div class="panel-tec c2" data-panel="ley">
       <div class="tarjeta-info ley-col"><h4>Lo que el sistema ya hace</h4><ul>
@@ -456,7 +510,7 @@
   <button type="button" data-accion="notas" data-tip="Notas del presentador (N)" aria-label="Notas del presentador"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14v12l-4 4H5z"/><path d="M15 20v-4h4M8.5 9h7M8.5 12.5h4"/></svg></button>
   <button type="button" data-accion="pantalla" data-tip="Pantalla completa (F)" aria-label="Pantalla completa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
   <span class="sep"></span>
-  <a class="en-linea" href="https://optica-amaru.onrender.com/" target="_blank" rel="noopener" data-tip="Abre el sistema real en otra pestaña (requiere internet)">Sistema en línea<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></svg></a>
+  <a class="en-linea" href="https://optica-amaru.onrender.com/" target="amaru-sistema" data-tip="Abre el sistema real en otra pestaña (tecla S, requiere internet)">Sistema en línea<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></svg></a>
 </div>
 
 <aside id="notas" aria-live="polite">

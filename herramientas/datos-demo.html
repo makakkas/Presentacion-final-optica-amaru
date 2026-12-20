@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Datos de demostración · Óptica Amaru</title>
+<style>
+  @font-face{font-family:'Inter';font-weight:400;src:url(../assets/fuentes/inter-latin-400-normal.woff2) format('woff2')}
+  @font-face{font-family:'Inter';font-weight:600;src:url(../assets/fuentes/inter-latin-600-normal.woff2) format('woff2')}
+  @font-face{font-family:'Inter';font-weight:700;src:url(../assets/fuentes/inter-latin-700-normal.woff2) format('woff2')}
+  :root{--tinta:#0f1b33;--azul:#0b6ba8;--naranja:#e8712a;--gris:#56657f;--linea:#d8e2ef;--papel:#f5f8fc}
+  *{box-sizing:border-box}
+  body{margin:0;font:17px/1.55 Inter,system-ui,sans-serif;color:var(--tinta);background:var(--papel)}
+  main{max-width:860px;margin:0 auto;padding:56px 28px 80px}
+  header{display:flex;align-items:center;gap:18px;margin-bottom:28px}
+  header img{height:46px;background:#fff;border-radius:10px;padding:6px 10px;box-shadow:0 0 0 1px var(--linea)}
+  h1{font-size:34px;line-height:1.15;margin:0;letter-spacing:-.02em}
+  h2{font-size:22px;margin:40px 0 10px}
+  p{margin:0 0 14px;max-width:70ch}
+  .caja{background:#fff;border-radius:16px;padding:22px 24px;box-shadow:0 0 0 1px var(--linea);margin:18px 0}
+  label{display:block;font-weight:600;margin-bottom:6px}
+  input{width:100%;max-width:420px;font:inherit;padding:10px 12px;border-radius:10px;border:1px solid #b9c7da}
+  .marcador{display:inline-flex;align-items:center;gap:10px;margin-top:18px;padding:14px 22px;border-radius:999px;background:var(--naranja);color:#fff;font-weight:700;text-decoration:none;cursor:grab}
+  .ayuda{color:var(--gris);font-size:15px}
+  table{border-collapse:collapse;width:100%;font-size:15.5px}
+  th,td{text-align:left;padding:8px 10px;border-top:1px solid var(--linea);vertical-align:top}
+  th{color:var(--gris);font-weight:600}
+  code{font-size:14.5px;background:#eef3fa;border-radius:6px;padding:1px 6px}
+  .aviso{border-left:4px solid var(--naranja);background:#fff6ef;padding:14px 18px;border-radius:0 12px 12px 0}
+  ul{padding-left:22px}
+</style>
+</head>
+<body>
+<main>
+  <header><img src="../assets/img/logo.png" alt="Óptica Amaru"><h1>Datos de demostración</h1></header>
+
+  <p>Este marcador llena con datos ficticios los formularios del sistema real durante la exposición, para no escribir cada campo en vivo. Funciona como el autocompletado del navegador: solo escribe en la página abierta. No envía nada y no cambia el sistema.</p>
+  <p class="aviso">El RUT, el consentimiento, la firma y el botón final los hace el operador en vivo, porque son los momentos que se explican.</p>
+
+  <h2>1. Preparar el marcador</h2>
+  <div class="caja">
+    <label for="correo">Correo del equipo para la demostración</label>
+    <input id="correo" type="email" placeholder="por ejemplo, el correo de un integrante" autocomplete="off">
+    <p class="ayuda" style="margin-top:8px">Se usa como correo de contacto en los formularios. Si lo dejan vacío, se usa <code>demo@example.com</code>, una dirección reservada que no recibe correos. El correo queda guardado solo dentro del marcador, en este navegador.</p>
+    <a class="marcador" id="marcador" href="#">Rellenar demo Amaru</a>
+    <p class="ayuda" style="margin-top:12px">Arrastren el botón naranjo a la barra de marcadores del navegador (Ctrl + Mayús + B la muestra). Si cambian el correo, vuelvan a arrastrarlo.</p>
+  </div>
+
+  <h2>2. Usarlo durante la exposición</h2>
+  <p>Con el formulario abierto en el sistema real, hagan clic en el marcador. Reconoce solo estos formularios:</p>
+  <table>
+    <tr><th>Página del sistema</th><th>Lo que completa</th><th>Lo que queda para el operador</th></tr>
+    <tr><td>Solicitud particular<br><code>/solicitar/…</code></td><td>Nombre, contacto por correo, teléfono, correo e indicaciones</td><td>RUT, receta o «No tengo receta vigente», tratamientos, consentimiento y envío</td></tr>
+    <tr><td>Solicitud de convenio<br><code>/convenios/…/solicitar/…</code></td><td>Nombre, contacto, teléfono, correo, comentario y cuotas</td><td>RUT, firma, autorización de descuento, consentimiento y envío</td></tr>
+    <tr><td>Pedido empresarial<br><code>/empresas/nuevo/</code></td><td>Datos de la empresa y tres trabajadores, cada uno con una forma distinta de entregar la receta</td><td>Revisar lentes, tratamientos y envío</td></tr>
+    <tr><td>Reserva de hora<br><code>/pedir-hora/</code></td><td>Motivo, nombre, teléfono, correo y medio de contacto</td><td>Fecha, bloque horario, RUT, consentimiento y confirmación</td></tr>
+  </table>
+
+  <h2>3. Datos ficticios que usa</h2>
+  <p>Todos los RUT usan dígitos repetidos y los nombres llevan «Demo» o «Ejemplo», para que nadie los confunda con clientes reales.</p>
+  <table>
+    <tr><th>Uso</th><th>Nombre</th><th>RUT para escribir en vivo</th></tr>
+    <tr><td>Cliente particular</td><td>Camila Demo Ejemplo</td><td><code>11.111.111-1</code> (para mostrar el error, escribir primero <code>11.111.111-2</code>)</td></tr>
+    <tr><td>Beneficiario de convenio</td><td>Tomás Demo Ejemplo</td><td><code>88.888.888-8</code></td></tr>
+    <tr><td>Reserva de hora</td><td>Valentina Demo Ejemplo</td><td><code>66.666.666-6</code></td></tr>
+    <tr><td>Empresa</td><td>Empresa Demostración Ejemplo SpA</td><td><code>77.777.777-7</code> (lo llena el marcador)</td></tr>
+    <tr><td>Trabajadores</td><td>Trabajador Demo Uno, Trabajadora Demo Dos, Trabajador Demo Tres</td><td><code>33.333.333-3</code>, <code>44.444.444-4</code>, <code>55.555.555-5</code> (los llena el marcador)</td></tr>
+  </table>
+  <p class="ayuda" style="margin-top:10px">Los registros preparados el día anterior pueden usar otros RUT de la misma serie, por ejemplo <code>22.222.222-2</code> para el convenio ya autorizado.</p>
+
+  <h2>4. Archivos de ejemplo</h2>
+  <p>Solo si deciden mostrar la carga de un archivo. Ambos dicen «EJEMPLO, NO VÁLIDO» y no contienen datos de nadie.</p>
+  <ul>
+    <li><a href="receta-ejemplo.pdf" download>receta-ejemplo.pdf</a>: receta ficticia para el campo «Receta».</li>
+    <li><a href="comprobante-ejemplo.png" download>comprobante-ejemplo.png</a>: comprobante ficticio para el campo «Comprobante de transferencia».</li>
+  </ul>
+  <p class="ayuda">Si se suben en el sistema real, quedan guardados como cualquier archivo. Por eso el plan recomienda usar «No tengo receta vigente» en la solicitud en vivo y mostrar el comprobante en un registro preparado de antemano.</p>
+</main>
+
+<script type="text/plain" id="fuente">
+(()=>{const C='__CORREO__';const d=document,$=s=>d.querySelector(s);
+const pon=(e,v)=>{if(typeof e=='string')e=$(e);if(!e)return;if(e.tagName=='SELECT'){const o=[...e.options].find(o=>o.value==v||o.text.includes(v));if(!o)return;e.value=o.value}else e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}))};
+const marca=s=>{const e=$(s);if(e&&!e.checked)e.click()};
+const tel='+56 9 0000 0000',nota='SOLICITUD DE DEMOSTRACIÓN · Evaluación Proyecto Integrado. No procesar.';let que='',falta='';
+if($('#id_empresa_rut')){que='Pedido empresarial';
+pon('#id_empresa_nombre','Empresa Demostración Ejemplo SpA');pon('#id_empresa_rut','77.777.777-7');pon('#id_contacto_nombre','Contacto Demo Ejemplo');pon('#id_contacto_correo',C);pon('#id_contacto_telefono',tel);pon('#id_notas','PEDIDO DE DEMOSTRACIÓN · Evaluación Proyecto Integrado. No procesar.');
+const filas=()=>d.querySelectorAll('.trabajador-fila'),b=$('#btn-agregar-trabajador');let n=0;while(b&&filas().length<3&&n++<5)b.click();
+const W=[['Trabajador Demo Uno','33.333.333-3','Operaciones','enlace_trabajador'],['Trabajadora Demo Dos','44.444.444-4','Mantención','evaluacion_optica'],['Trabajador Demo Tres','55.555.555-5','Bodega','sin_receta']];
+filas().forEach((f,i)=>{const w=W[i];if(!w)return;const q=s=>f.querySelector(s);pon(q('[name=trabajador_nombre]'),w[0]);pon(q('[name=trabajador_rut]'),w[1]);pon(q('[name=cargo_area]'),w[2]);
+const p=q('[name=producto_id]');if(p&&!p.value&&p.options.length>1)pon(p,p.options[1].value);pon(q('[name=modo_receta]'),w[3])});falta='revisar lentes y enviar';}
+else if($('#id_num_cuotas')){que='Solicitud de convenio';
+pon('#id_nombre','Tomás Demo Ejemplo');marca('#id_contacto_2');pon('#id_telefono',tel);pon('#id_email',C);pon('#id_detalle_beneficio',nota);
+const s=$('#id_num_cuotas');if(s&&s.options.length)pon(s,s.options[Math.min(2,s.options.length-1)].value);falta='RUT 88.888.888-8, firma, autorización de descuento y consentimiento';}
+else if($('#id_sin_receta')){que='Solicitud particular';
+pon('#id_nombre','Camila Demo Ejemplo');marca('#id_contacto_2');pon('#id_telefono',tel);pon('#id_email',C);pon('#id_indicaciones',nota);
+if(!d.querySelector('[name=tipo]:checked'))marca('[name=tipo]');falta='RUT 11.111.111-1, receta o «No tengo receta vigente» y consentimiento';}
+else if($('#id_motivo')){que='Reserva de hora';
+pon('#id_motivo','Examen visual (demostración)');pon('#id_nombre','Valentina Demo Ejemplo');pon('#id_telefono',tel);pon('#id_email',C);pon('#id_contacto','Correo');falta='fecha, bloque horario, RUT 66.666.666-6 y consentimiento';}
+if(!que){alert('Esta página no tiene un formulario de demostración de Óptica Amaru.');return}
+const t=d.createElement('div');t.textContent='Datos de demostración cargados: '+que+'. Falta: '+falta+'.';
+t.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:99999;background:#0f1b33;color:#fff;font:600 15px system-ui,sans-serif;padding:12px 18px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.35);max-width:90vw';
+d.body.appendChild(t);setTimeout(()=>t.remove(),6000)})();
+</script>
+<script>
+(() => {
+  const fuente = document.getElementById('fuente').textContent.trim();
+  const a = document.getElementById('marcador'), campo = document.getElementById('correo');
+  const limpiar = v => (v || '').replace(/[^A-Za-z0-9._%+@-]/g, '');
+  const armar = () => {
+    const correo = limpiar(campo.value.trim()) || 'demo@example.com';
+    a.href = 'javascript:' + encodeURIComponent(fuente.replace('__CORREO__', correo));
+  };
+  campo.addEventListener('input', armar);
+  a.addEventListener('click', e => { e.preventDefault(); alert('Arrastren este botón a la barra de marcadores. Se usa en las páginas del sistema real, no aquí.'); });
+  armar();
+})();
+</script>
+</body>
+</html>

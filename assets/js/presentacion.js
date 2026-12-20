@@ -353,25 +353,41 @@ const C_PART = 'var(--azul)', C_CONV = 'var(--verde)', C_EMP = 'var(--naranja)',
 /* ================================================================ ESCENAS */
 const ESCENAS = [
 /* 1 */ {
-  id: 'portada', b: 0, t: 'Portada', dur: 30, oscuro: true,
-  notas: ['Presentarse: nombres y rol de cada integrante.', 'Una frase: «Construimos la plataforma web de Óptica Amaru, una empresa real de Calama».', 'Avanzar sin detenerse.'],
-  pasos: [async c => { c.on('#iris'); }],
+  id: 'portada', b: 0, t: 'Portada', dur: 20, oscuro: true,
+  notas: ['[Integrante 1] saluda a la clienta y a la profesora y presenta al equipo: nombre y rol de cada uno.', 'Una frase: «Construimos Óptica Amaru, la plataforma web de una óptica real de Calama».', 'Avanzar sin detenerse.'],
+  pasos: [async c => { c.on('[data-entra]'); c.on('h1'); c.on('#iris'); }],
 },
 /* 2 */ {
-  id: 'problema', b: 0, t: 'El problema', dur: 50,
-  notas: ['La óptica atiende a personas, a socios de convenios y a empresas mineras.', 'Cada canal tenía su propio papel o planilla; nada quedaba conectado.', 'La receta es un dato de salud: en papel es difícil de proteger.', 'No leer las tarjetas: nombrar dos o tres.'],
+  id: 'problema', b: 0, t: 'Lo que necesitaba la óptica', dur: 45,
+  notas: ['Hablar de la óptica, no de problemas generales.', 'Convenios en papel, recetas en fotos, transferencias por distintos medios, pedidos de empresas en planillas.', 'Nombrar dos o tres tarjetas, no leerlas todas.', 'Cerrar con la consecuencia: más tiempo respondiendo «¿en qué va mi pedido?» y datos personales difíciles de proteger.'],
   pasos: [
-    async c => { const fr = $$('.frag', c.esc.el); for (let i = 0; i < fr.length; i++) { fr[i].classList.add('on'); await c.esperar(220); } },
-    async c => { c.on('.consecuencia'); },
+    async c => { c.on('[data-entra]'); await c.esperar(320); const fr = $$('.frag', c.esc.el); for (let i = 0; i < fr.length; i++) { fr[i].classList.add('on'); await c.esperar(170); } },
+    async c => { c.on('[data-entra]'); c.on('.frag'); c.on('.fragmentos', 'dispersa'); await c.esperar(300); c.on('.consecuencia'); },
   ],
 },
 /* 3 */ {
-  id: 'propuesta', b: 0, t: 'Nuestra propuesta', dur: 50, riel: { neutro: true, activos: [] },
-  notas: ['Una plataforma web: sitio público + panel interno.', 'Los cuatro perfiles: particulares, beneficiarios, empresas y personal.', 'El hilo de la presentación es el recorrido de abajo: necesidad, solicitud, gestión, seguimiento, pago, entrega y garantía.', 'No hablar de arquitectura aquí.'],
+  id: 'propuesta', b: 0, t: 'Qué es Óptica Amaru', dur: 70, riel: { neutro: true, activos: [] },
+  notas: ['Qué es: una plataforma web para pedir, pagar, seguir, entregar y garantizar lentes.', 'Quiénes la usan: clientes particulares, beneficiarios de convenios, empresas y el personal de la óptica.', 'Cómo acceden: el sitio público se usa con RUT y un código, sin crear cuentas; el personal entra al panel con su usuario y rol.', 'No hablar de tecnología aquí.'],
   pasos: [
-    async c => { },
-    async c => { $('#hub', c.esc.el).classList.add('on2'); await c.esperar(900); },
-    async c => { c.on('.entrega'); c.riel({ neutro: false, activos: ['necesidad', 'solicitud', 'gestion', 'seguimiento', 'pago', 'entrega', 'garantia'], color: 'var(--tinta)' }); },
+    async c => { c.on('[data-entra]'); $('#hub', c.esc.el).classList.add('on1'); await c.esperar(900); },
+    async c => { const h = $('#hub', c.esc.el); h.classList.add('on1', 'on2'); await c.esperar(1600); },
+    async c => {
+      const h = $('#hub', c.esc.el); h.classList.add('on1', 'on2', 'acc-publico'); h.classList.remove('acc-panel');
+      c.on('.entrega'); c.on('.entrega', 'solo-publico'); c.on('[data-acceso="publico"]', 'activo'); c.off('[data-acceso="panel"]', 'activo');
+    },
+    async c => {
+      const h = $('#hub', c.esc.el); h.classList.add('on1', 'on2', 'acc-panel'); h.classList.remove('acc-publico');
+      c.on('.entrega'); c.off('.entrega', 'solo-publico'); c.off('[data-acceso="publico"]', 'activo'); c.on('[data-acceso="panel"]', 'activo');
+      c.riel({ neutro: false, activos: ['necesidad', 'solicitud', 'gestion', 'seguimiento', 'pago', 'entrega', 'garantia'], color: 'var(--tinta)' });
+    },
+  ],
+},
+/* 4 · transición al sistema real */ {
+  id: 'envivo', b: 0, t: 'Transición a la demostración', dur: 15, oscuro: true, riel: null,
+  notas: ['Decir: «Ahora veamos cómo funciona Óptica Amaru en la práctica».', '→ comienza la demostración integrada con el catálogo (escena 5).', 'El recorrido de la derecha abre cualquier módulo con un clic; V vuelve a esta escena.', 'Opcional: «Abrir el sistema real» o tecla S abre el sitio publicado en otra pestaña. Para volver: Alt + Tab (Windows) o Cmd + Tab (Mac).'],
+  pasos: [
+    async c => { c.on('#lente-vivo'); c.on('.vivo-titulo'); c.on('[data-entra]'); await c.esperar(1200); },
+    async c => { c.on('#lente-vivo'); c.on('.vivo-titulo'); c.on('[data-entra]'); c.on('#lente-vivo', 'atras'); c.on('#recorrido'); c.on('#vivo-volver'); },
   ],
 },
 /* 4 */ {
@@ -673,7 +689,7 @@ const ESCENAS = [
 },
 /* 14 */ {
   id: 'tecnologia', b: 5, t: 'Tecnología, seguridad y decisiones', dur: 60, riel: null,
-  notas: ['Versiones comprobadas en el repositorio (requirements, .python-version y plantillas).', 'Esquema simple: usuario → aplicación → validaciones → datos y servicios → resultado.', 'Decisiones basadas en lo que el proyecto usa; no inventar alternativas evaluadas.', 'Seguridad: consentimiento, RUT, roles, enmascaramiento, tokens con hash y vencimiento.', 'Ley: hoy rige la 19.628; la 21.719 se postergó al 15/10/2027. No declarar cumplimiento total.'],
+  notas: ['Seguridad: consentimiento, RUT revisado y parcialmente oculto, cada rol ve lo suyo, enlaces que vencen.', 'Ley: hoy rige la 19.628; la 21.719 empieza el 15/10/2027. Separar lo que el sistema ya hace de lo que requiere evaluación legal. No decir «cumplimos la ley».', 'Versiones comprobadas en el repositorio (requirements, .python-version y plantillas).', 'Esquema simple: usuario → aplicación → validaciones → datos y servicios → resultado.', 'Decisiones basadas en lo que el proyecto usa; no inventar alternativas evaluadas.', 'Ley: hoy rige la 19.628; la 21.719 se postergó al 15/10/2027. No declarar cumplimiento total.'],
   pasos: [
     async c => { const n = $$('#flujo-tec .n', c.esc.el); for (const x of n) { x.classList.add('on'); await c.esperar(160); } },
     async c => { $$('#flujo-tec .n', c.esc.el).forEach(x => x.classList.add('on')); c.off('[data-panel]'); c.on('[data-panel="decisiones"]'); },
@@ -683,7 +699,7 @@ const ESCENAS = [
 },
 /* 15 */ {
   id: 'cierre', b: 5, t: 'Cierre', dur: 30, oscuro: true, riel: null,
-  notas: ['Leer la frase final con calma.', 'Agradecer a la empresa y a la profesora.', 'Abrir preguntas. Tener a mano el modo exploración (E) y el sistema en línea.'],
+  notas: ['[Integrante a cargo del cierre] lee la frase final con calma.', 'Agradecer a la clienta y a la profesora.', 'Abrir la ronda de preguntas (no cuenta en los 15 minutos). Tener a mano el sistema en línea y la vista general (O).'],
   pasos: [
     async c => { $('#sintesis', c.esc.el).classList.add('on'); },
     async c => { $('#sintesis', c.esc.el).classList.add('on'); c.on('#cierre-firma'); },
@@ -821,25 +837,46 @@ async function transicion(sal, ent) {
   aplicarRiel(ent.def.riel || null);
   ent.el.classList.add('activa');
   if (!sal) return;
-  const dur = reducido() ? 1 : 850;
+  const dur = reducido() ? 1 : 900;
   if (dur > 1) {
-    ent.el.animate([{ opacity: 0, transform: 'scale(1.03)' }, { opacity: 1, transform: 'none' }], { duration: dur, easing: 'cubic-bezier(.2,.7,.2,1)' });
-    const a = sal.el.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(.975)' }], { duration: dur * .7, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'forwards' });
+    // la escena nueva entra apenas desplazada y la anterior se retira hacia atrás: sin cortes ni destellos
+    ent.el.animate([{ opacity: 0, transform: 'translate3d(0,14px,0) scale(1.015)' }, { opacity: 1, transform: 'none' }], { duration: dur, easing: 'cubic-bezier(.2,.75,.15,1)' });
+    const a = sal.el.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translate3d(0,-8px,0) scale(.985)' }], { duration: dur * .65, easing: 'cubic-bezier(.55,0,.45,1)', fill: 'forwards' });
     await Promise.race([a.finished, sleep(dur)]);
     a.cancel();
   }
   sal.el.classList.remove('activa');
 }
+const idx = id => ESCENAS.findIndex(e => e.id === id);
+/* escena y paso que siguen al último paso de una escena (la escena 4 salta a la síntesis de datos) */
+function destino(i) {
+  const d = ESCENAS[i].despues;
+  if (d) return [idx(d[0]), d[1]];
+  return i + 1 < ESCENAS.length ? [i + 1, 0] : null;
+}
 function siguiente() {
   if (E.ocupado) { E.saltar = true; return; }
+  const dst = destino(E.actual);
   if (E.paso + 1 < totalPasos(E.actual)) irA(E.actual, E.paso + 1);
-  else if (E.actual + 1 < ESCENAS.length) irA(E.actual + 1, 0);
+  else if (dst) irA(dst[0], dst[1]);
   if (!E.inicioReloj) E.inicioReloj = Date.now();
 }
 function anterior() {
   if (E.paso > 0) irA(E.actual, E.paso - 1, false);
   else if (E.actual > 0) irA(E.actual - 1, totalPasos(E.actual - 1) - 1, false);
 }
+/* sistema real en una pestaña con nombre: si ya está abierta, se vuelve a ella sin recargarla */
+const URL_SISTEMA = 'https://optica-amaru.onrender.com/';
+let VS = null;
+function abrirSistema() {
+  if (VS && !VS.closed) { try { VS.focus(); } catch (_) { /* nada */ } aviso('El sistema ya está abierto en otra pestaña.'); return; }
+  VS = window.open(URL_SISTEMA, 'amaru-sistema');
+  if (!VS) aviso('El navegador bloqueó la pestaña. Usa el botón «Sistema en línea».');
+}
+function irRecorrido() { irA(idx('envivo'), totalPasos(idx('envivo')) - 1, false); }
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible' && VS && E.actual === idx('envivo')) aviso('De vuelta en la presentación: → continúa la demostración · V vuelve al recorrido');
+});
 /* libera pantallas de escenas lejanas para no cargar todo en memoria */
 function gestionarMemoria(i) {
   ESC.forEach((e, j) => {
@@ -868,9 +905,8 @@ function actualizarHUD() {
   $('#contador').textContent = `${String(i + 1).padStart(2, '0')} / ${ESCENAS.length}`;
   history.replaceState(null, '', `#${i + 1}${E.paso ? '.' + (E.paso + 1) : ''}`);
   // notas
-  const ini = ESCENAS.slice(0, i).reduce((a, e) => a + e.dur, 0);
   $('#notas-titulo').textContent = `${i + 1}. ${d.t}`;
-  $('#notas-tiempo').textContent = `${mmss(ini)}–${mmss(ini + d.dur)} · paso ${E.paso + 1}/${d.pasos.length}`;
+  $('#notas-tiempo').textContent = `${franja(d)} · paso ${E.paso + 1}/${d.pasos.length}`;
   $('#notas-lista').innerHTML = d.notas.map(n => `<li>${n}</li>`).join('');
   $$('#general .tarjeta').forEach(t => t.classList.toggle('actual', +t.dataset.i === i));
   actualizarPresentador();
@@ -895,13 +931,17 @@ function abrirPresentador() {
 }
 function actualizarPresentador() {
   if (!VP || VP.closed || E.actual < 0) return;
-  const i = E.actual, d = ESCENAS[i], sig = ESCENAS[i + 1];
-  const ini = ESCENAS.slice(0, i).reduce((a, e) => a + e.dur, 0);
+  const i = E.actual, d = ESCENAS[i], dst = destino(i), sig = dst && ESCENAS[dst[0]];
   const t = E.inicioReloj ? mmss((Date.now() - E.inicioReloj) / 1000) : '00:00';
   const app = VP.document.getElementById('app'); if (!app) return;
-  app.innerHTML = `<h1>${i + 1}. ${d.t}</h1><h2>Paso ${E.paso + 1} de ${d.pasos.length} · minuto objetivo ${mmss(ini)}–${mmss(ini + d.dur)}</h2>
+  app.innerHTML = `<h1>${i + 1}. ${d.t}</h1><h2>Paso ${E.paso + 1} de ${d.pasos.length} · ${franja(d)}</h2>
     <ul>${d.notas.map(n => `<li>${n}</li>`).join('')}</ul>
-    <div class="fila"><span>Siguiente: <b>${sig ? (i + 2) + '. ' + sig.t : 'Fin de la presentación'}</b></span><span class="reloj">${t}</span></div>`;
+    <div class="fila"><span>Siguiente: <b>${sig ? (dst[0] + 1) + '. ' + sig.t : 'Fin de la presentación'}</b></span><span class="reloj">${t}</span></div>`;
+}
+/* minuto objetivo de cada escena, acumulado según su duración */
+function franja(d) {
+  const i = ESCENAS.indexOf(d), ini = ESCENAS.slice(0, i).reduce((a, e) => a + e.dur, 0);
+  return `minuto ${mmss(ini)}–${mmss(ini + d.dur)}`;
 }
 const mmss = s => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(Math.round(s % 60)).padStart(2, '0')}`;
 setInterval(() => { $('#reloj').textContent = E.inicioReloj ? mmss((Date.now() - E.inicioReloj) / 1000) : '00:00'; actualizarPresentador(); }, 1000);
@@ -919,12 +959,19 @@ function construirGeneral() {
   });
   cont.appendChild(fila);
   const rej = document.createElement('div'); rej.className = 'rejilla';
-  ESCENAS.forEach((e, i) => {
-    const t = document.createElement('button'); t.type = 'button'; t.className = 'tarjeta'; t.dataset.i = i; t.dataset.b = e.b;
-    t.innerHTML = `<div class="mini" style="background-image:url(assets/miniaturas/escena-${String(i + 1).padStart(2, '0')}.jpg)"></div><span><em>${BLOQUES[e.b]}</em><b>${i + 1}</b>${e.t}<small>${mmss(e.dur)} aprox.</small></span>`;
-    t.addEventListener('click', ev => { ev.stopPropagation(); cerrarGeneral(); irA(i, 0); });
-    rej.appendChild(t);
-  });
+  const grupo = (titulo, nota, filtro) => {
+    const h = document.createElement('h3'); h.innerHTML = `${titulo}<small>${nota}</small>`; rej.appendChild(h);
+    ESCENAS.forEach((e, i) => {
+      if (!filtro(e)) return;
+      const t = document.createElement('button'); t.type = 'button'; t.className = 'tarjeta'; t.dataset.i = i; t.dataset.b = e.b;
+      t.innerHTML = `<div class="mini" style="background-image:url(assets/miniaturas/escena-${String(i + 1).padStart(2, '0')}.jpg)"></div><span><em>${BLOQUES[e.b]}</em><b>${i + 1}</b>${e.t}<small>${mmss(e.dur)} aprox.</small></span>`;
+      t.addEventListener('click', ev => { ev.stopPropagation(); cerrarGeneral(); irA(i, 0); });
+      rej.appendChild(t);
+    });
+  };
+  grupo('Introducción', 'portada, necesidades, propuesta y transición', e => e.b === 0);
+  grupo('Demostración del sistema', 'pantallas reales de Óptica Amaru generadas con datos ficticios', e => e.b > 0 && e.id !== 'tecnologia' && e.id !== 'cierre');
+  grupo('Cierre', 'tecnología, seguridad y conclusión', e => e.id === 'tecnologia' || e.id === 'cierre');
   cont.appendChild(rej);
 }
 function abrirGeneral() { E.general = true; $('#general').classList.add('on'); const t = $(`#general .tarjeta[data-i="${E.actual}"]`); t && t.focus(); }
@@ -1062,7 +1109,7 @@ function teclado(e) {
     else if (['ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp'].includes(k)) {
       e.preventDefault();
       const ts = $$('#general .tarjeta'); let i = ts.indexOf(document.activeElement); if (i < 0) i = E.actual;
-      const d = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 5, ArrowUp: -5 }[k];
+      const d = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 6, ArrowUp: -6 }[k];
       ts[clamp(i + d, 0, ts.length - 1)].focus();
     }
     return;
@@ -1078,6 +1125,8 @@ function teclado(e) {
     case 'n': case 'N': e.preventDefault(); alternarNotas(); break;
     case 'e': case 'E': e.preventDefault(); abrirExplorador(); break;
     case 'p': case 'P': e.preventDefault(); abrirPresentador(); break;
+    case 's': case 'S': e.preventDefault(); abrirSistema(); break;
+    case 'v': case 'V': e.preventDefault(); irRecorrido(); break;
     case 'Escape': if (E.notas) alternarNotas(); break;
     default:
       if (/^[1-9]$/.test(k) && e.shiftKey === false && $('#general').classList.contains('on')) irA(+k - 1, 0);
@@ -1088,7 +1137,10 @@ addEventListener('keydown', e => {
   teclado(e);
 });
 escenario.addEventListener('click', e => {
-  if (e.target.closest('#controles,#progreso,#notas,#general,#explorador')) return;
+  const ir = e.target.closest('[data-ir]'), abrir = e.target.closest('[data-abrir-sistema]');
+  if (ir) { e.stopPropagation(); irA(idx(ir.dataset.ir), 0); return; }
+  if (abrir) { e.stopPropagation(); abrirSistema(); return; }
+  if (e.target.closest('#controles,#progreso,#notas,#general,#explorador,.recorrido,.vivo-acceso')) return;
   if (E.explorando || E.general) return;
   siguiente();
 });
@@ -1096,7 +1148,7 @@ $$('#controles [data-accion]').forEach(b => b.addEventListener('click', e => {
   e.stopPropagation();
   ({ anterior, siguiente, general: abrirGeneral, notas: alternarNotas, pantalla: pantallaCompleta, explorar: abrirExplorador })[b.dataset.accion]();
 }));
-$('#controles a.en-linea').addEventListener('click', e => e.stopPropagation());
+$('#controles a.en-linea').addEventListener('click', e => { e.stopPropagation(); e.preventDefault(); abrirSistema(); });
 let dormir;
 function despertar() { $('#controles').classList.remove('dormido'); clearTimeout(dormir); dormir = setTimeout(() => { if (!$('#controles').matches(':hover')) $('#controles').classList.add('dormido'); }, 3200); }
 addEventListener('mousemove', despertar); addEventListener('keydown', despertar);
@@ -1112,7 +1164,7 @@ addEventListener('mousemove', despertar); addEventListener('keydown', despertar)
   await irA(i, p, false);
   const carga = $('#carga'); carga.style.opacity = 0; setTimeout(() => carga.remove(), 650);
   despertar();
-  window.__PRESENTACION__ = { irA, E, ESCENAS, ESC, siguiente, anterior, listo: true };
+  window.__PRESENTACION__ = { irA, E, ESCENAS, ESC, siguiente, anterior, destino, listo: true };
   addEventListener('hashchange', () => {
     const h2 = (location.hash || '').slice(1).split('.');
     const j = clamp((+h2[0] || 1) - 1, 0, ESCENAS.length - 1), q = Math.max(0, (+h2[1] || 1) - 1);
