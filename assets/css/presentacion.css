@@ -544,3 +544,9 @@ a{color:inherit}
 .vivo-volver.on{opacity:1}
 .vivo-volver kbd{font:600 15px var(--f-txt);color:#fff;background:#1d3158;border-radius:6px;padding:2px 8px;box-shadow:inset 0 -2px 0 rgba(0,0,0,.35)}
 #esc-envivo [data-entra]{z-index:1}
+
+/* número de diapositiva, esquina inferior derecha */
+#num-diapo{position:absolute;right:34px;bottom:44px;z-index:21;min-width:44px;text-align:right;font:600 22px/1 var(--f-txt);color:#8a99b3;
+  font-variant-numeric:tabular-nums;pointer-events:none;transition:color .6s}
+#escenario.modo-oscuro #num-diapo{color:rgba(255,255,255,.55)}
+.captura #num-diapo{display:none}

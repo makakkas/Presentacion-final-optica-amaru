@@ -118,6 +118,9 @@ class Marco {
     d.addEventListener('submit', e => { e.preventDefault(); if (this.interactivo) aviso('Copia de demostración: el formulario no se envía.'); }, true);
     // las teclas de la presentación siguen funcionando aunque el foco quede dentro de la pantalla
     d.addEventListener('keydown', e => { if (!this.interactivo || e.key === 'Escape') teclado(e); });
+    // las confirmaciones del sistema (confirm/alert/prompt) abrirían una ventana del navegador y sacarían de pantalla completa:
+    // en la copia de demostración se responden solas como «Aceptar», sin mostrar nada
+    try { w.confirm = () => true; w.alert = () => {}; w.prompt = (_m, v) => (v === undefined ? '' : v); } catch (_) { /* nada */ }
     // la firma usa setPointerCapture; con eventos simulados no hay puntero real que capturar
     try {
       const orig = w.Element.prototype.setPointerCapture;
@@ -903,6 +906,7 @@ function actualizarHUD() {
   $$('#progreso button').forEach(bt => bt.classList.toggle('actual', +bt.dataset.b === d.b));
   $$('#progreso .seg i').forEach(s => { const j = +s.dataset.i; s.classList.toggle('pasada', j < i); s.classList.toggle('actual', j === i); });
   $('#contador').textContent = `${String(i + 1).padStart(2, '0')} / ${ESCENAS.length}`;
+  $('#num-diapo').textContent = i + 1;
   history.replaceState(null, '', `#${i + 1}${E.paso ? '.' + (E.paso + 1) : ''}`);
   // notas
   $('#notas-titulo').textContent = `${i + 1}. ${d.t}`;
@@ -1101,8 +1105,45 @@ $('#general').addEventListener('click', e => { e.stopPropagation(); if (e.target
 $('#notas').addEventListener('click', e => e.stopPropagation());
 
 /* ================================================================ teclado, clic y controles */
+/* ---------- presentador inalámbrico USB ----------
+   Los presentadores se conectan como un teclado: envían PageDown/PageUp o las flechas para avanzar y retroceder,
+   F5 o Mayús+F5 para la pantalla completa, Escape para salir y «.» o «B» para la pantalla negra.
+   Todo pasa por las mismas funciones de navegación de la presentación (siguiente, anterior, pantallaCompleta). */
+const TECLAS_AVANZAR = ['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'];
+const TECLAS_RETROCEDER = ['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'];
+let ultimaNav = { tecla: '', t: 0 };
+/* evita dobles avances: una tecla mantenida (repetición automática) o dos eventos casi simultáneos cuentan una vez */
+function pulsacionDuplicada(e) {
+  if (e.repeat) return true;
+  const ahora = performance.now(), dup = e.key === ultimaNav.tecla && ahora - ultimaNav.t < 80;
+  ultimaNav = { tecla: e.key, t: ahora };
+  return dup;
+}
+let negro = null;
+function pantallaNegra(mostrar) {
+  if (!negro) {
+    negro = document.createElement('div');
+    negro.setAttribute('aria-hidden', 'true');
+    negro.style.cssText = 'position:fixed;inset:0;background:#000;z-index:2147483647;cursor:none;opacity:0;pointer-events:none;transition:opacity .25s';
+    document.body.appendChild(negro);
+    negro.addEventListener('click', ev => { ev.stopPropagation(); pantallaNegra(false); });
+  }
+  const on = mostrar === undefined ? negro.style.opacity !== '1' : mostrar;
+  negro.style.opacity = on ? '1' : '0';
+  negro.style.pointerEvents = on ? 'auto' : 'none';
+}
+const negroActivo = () => !!negro && negro.style.opacity === '1';
+
 function teclado(e) {
   const k = e.key;
+  // F5 / Mayús+F5 del presentador: pantalla completa en vez de recargar la página
+  if (k === 'F5') { e.preventDefault(); if (!e.repeat) pantallaCompleta(); return; }
+  // pantalla negra («.» o «B», como en PowerPoint); cualquier tecla de navegación la quita sin mover la presentación
+  if (negroActivo()) {
+    if (TECLAS_AVANZAR.includes(k) || TECLAS_RETROCEDER.includes(k) || k === 'Escape' || k === '.' || k === 'b' || k === 'B') { e.preventDefault(); if (!e.repeat) pantallaNegra(false); }
+    return;
+  }
+  if (!e.ctrlKey && !e.metaKey && !e.altKey && (k === '.' || k === 'b' || k === 'B')) { e.preventDefault(); if (!e.repeat) pantallaNegra(true); return; }
   if (E.explorando) { if (k === 'Escape') { e.preventDefault(); cerrarExplorador(); } return; }
   if (E.general) {
     if (k === 'Escape' || k === 'o' || k === 'O') { e.preventDefault(); cerrarGeneral(); }
@@ -1115,9 +1156,9 @@ function teclado(e) {
     return;
   }
   if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (TECLAS_AVANZAR.includes(k)) { e.preventDefault(); if (!pulsacionDuplicada(e)) siguiente(); return; }
+  if (TECLAS_RETROCEDER.includes(k)) { e.preventDefault(); if (!pulsacionDuplicada(e)) anterior(); return; }
   switch (k) {
-    case 'ArrowRight': case ' ': case 'PageDown': case 'Enter': e.preventDefault(); siguiente(); break;
-    case 'ArrowLeft': case 'PageUp': case 'Backspace': e.preventDefault(); anterior(); break;
     case 'Home': e.preventDefault(); irA(0, 0); break;
     case 'End': e.preventDefault(); irA(ESCENAS.length - 1, 0); break;
     case 'f': case 'F': e.preventDefault(); pantallaCompleta(); break;
@@ -1133,13 +1174,14 @@ function teclado(e) {
   }
 }
 addEventListener('keydown', e => {
-  if (document.activeElement && document.activeElement.closest && document.activeElement.closest('#controles,#progreso') && (e.key === 'Enter' || e.key === ' ')) return;
+  const foco = document.activeElement;
+  if (foco && foco.closest && foco.closest('#controles,#progreso') && (e.key === 'Enter' || e.key === ' ') && !negroActivo()) return;
   teclado(e);
 });
 escenario.addEventListener('click', e => {
   const ir = e.target.closest('[data-ir]'), abrir = e.target.closest('[data-abrir-sistema]');
-  if (ir) { e.stopPropagation(); irA(idx(ir.dataset.ir), 0); return; }
-  if (abrir) { e.stopPropagation(); abrirSistema(); return; }
+  if (ir) { e.stopPropagation(); ir.blur(); irA(idx(ir.dataset.ir), 0); return; }
+  if (abrir) { e.stopPropagation(); abrir.blur(); abrirSistema(); return; }
   if (e.target.closest('#controles,#progreso,#notas,#general,#explorador,.recorrido,.vivo-acceso')) return;
   if (E.explorando || E.general) return;
   siguiente();
